@@ -16,9 +16,11 @@
       btn.textContent = "✓ הועתק";
       setTimeout(function () { btn.textContent = old; }, 1600);
     }
+    // Confirm immediately; some browsers never settle the clipboard promise without a permission prompt.
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
-    } else { fallback(text); done(); }
+      navigator.clipboard.writeText(text).catch(function () { fallback(text); });
+    } else { fallback(text); }
+    done();
   }
   function fallback(text) {
     var ta = document.createElement("textarea");
