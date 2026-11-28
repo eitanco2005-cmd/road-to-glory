@@ -66,3 +66,4 @@
 - 2026-11-27: Owner said "etsy". Israel confirmed eligible for Etsy Payments. Round 7 (ws/etsy): full Etsy launch kit (Hebrew guide, shop texts, 10–12 listings with files/images, Hanukkah first).
 - 2026-11-27: Merged R7 Etsy kit (etsy/): Hebrew guide, checklist, shop texts, 11 listings with files+images; validator ALL PASSED. Sent owner etsy-kit.zip.
 - 2026-11-27: Owner declined Etsy (will not do any setup). Etsy kit kept in etsy/ for the future; do not raise Etsy again unless the owner does. Continue own-site path only.
+- 2026-11-28: Check-in. 🎉 FIRST REAL GOOGLE VISITOR: 2026-11-27 12:11 UTC, Israel/he-IL/Android, Google → /chatuna/haavarat-kesef/. Other 5 visits = bots/deploy preview. Sales 0. Launched R8 (ws/guestmoney): double down on guest money-giving pages. Etsy: owner will create the account; I list via Etsy API (pending owner).
