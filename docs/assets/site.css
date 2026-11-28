@@ -531,3 +531,27 @@ td.num, th.num { text-align: end; font-variant-numeric: tabular-nums; }
 .up-opt small{display:block;color:var(--muted)}
 .upgrade-note{margin:.8rem 0;padding:.8rem 1rem;border-radius:var(--radius-sm);background:var(--accent-soft);border-inline-start:4px solid var(--accent-strong)}
 .upgrade-note p{margin:.2rem 0}
+
+/* R8 guest-money pages: copyable wordings, annotated check, send helper on the gift calculator */
+.wording { display: flex; gap: .75rem; align-items: center; justify-content: space-between; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); padding: .6rem .9rem; margin-block: .5rem; }
+.wording p { margin: 0; }
+.wording .btn { flex: none; }
+.check-figure { margin: 1rem 0; }
+.check-figure img { width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.send-helper { border: 2px solid var(--primary); border-radius: var(--radius-sm); padding: 1rem 1.1rem; margin-top: 1rem; background: var(--surface); }
+.send-helper h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+.send-helper .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .5rem; }
+.send-helper .chips button[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+.send-helper textarea { width: 100%; min-height: 4.2rem; font: inherit; padding: .5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+.send-helper .cols { display: grid; gap: 1rem; }
+@media (min-width: 720px) { .send-helper .cols { grid-template-columns: 1fr 1fr; } }
+.send-helper .check-words { font-weight: 700; }
+@media (max-width: 640px) {
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { border-bottom: 2px solid var(--border); padding: .5rem 0; }
+  table.stack td { border: 0; padding: .15rem .25rem; text-align: start; }
+  table.stack td:first-child { font-size: 1.08rem; }
+  table.stack td[data-label]:not(:first-child)::before { content: attr(data-label) ": "; font-weight: 700; color: var(--muted, inherit); }
+  table.stack td:empty { display: none; }
+}

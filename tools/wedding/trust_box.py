@@ -31,6 +31,11 @@ PAGES = {
     "p/invitation-maker/guides/wedding-invitation-wording/": "guide", "p/invitation-maker/guides/print-invitations/": "guide",
     "p/wedding-planner/": "product", "p/seating-chart/": "product", "apps/rsvp/": "product", "p/invitation-maker/": "product",
 }
+# R8 guest-money pages (reviewed later than the rest)
+MONEY = ["chatuna/bit-lachatuna/", "chatuna/tzek-lachatuna/", "chatuna/bracha-lachatuna/", "chatuna/mezuman-o-haavara/"]
+for u in MONEY:
+    PAGES[u] = "guide"
+REVIEWED_AT = {u: ("2026-11-28", "28 בנובמבר 2026") for u in MONEY + ["chatuna/haavarat-kesef/"]}
 for d in sorted((DOCS / "chatuna" / "kama-lasim").iterdir()):
     if (d / "index.html").exists():
         PAGES[f"chatuna/kama-lasim/{d.name}/"] = "gift"
@@ -43,9 +48,10 @@ MARK = re.compile(r"<!-- trust -->.*?<!-- /trust -->\n?", re.S)
 
 def box(url, kind):
     up = "../" * url.count("/")
+    iso, label = REVIEWED_AT.get(url, ("2026-11-22", REVIEWED))
     return ('<!-- trust --><section class="section" style="padding-top:0" aria-label="מי אנחנו ואיך בדקנו"><div class="container narrow">'
             '<aside class="callout small trust-box"><p class="mb-1"><strong>מי כתב ואיך בדקנו</strong> · '
-            f'נסקר ועודכן: <time datetime="2026-11-22">{REVIEWED}</time></p>'
+            f'נסקר ועודכן: <time datetime="{iso}">{label}</time></p>'
             f'<p class="mb-1">{METHOD[kind]}</p>'
             f'<p class="mb-0">תכנון פלוס הוא פרויקט ישראלי קטן. <a href="{up}about/">מי אנחנו, איך המחשבונים עובדים ומדיניות המקורות</a> · '
             f'מצאתם טעות? <a href="mailto:eitanco2005@gmail.com">כתבו לנו</a> ונתקן.</p></aside></div></section><!-- /trust -->\n')

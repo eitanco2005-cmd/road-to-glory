@@ -132,6 +132,8 @@ def main():
     build_price_pages.main()
     import link_wedding  # R4: "next step" strip + hub link on older wedding pages
     link_wedding.main()
+    import build_money  # R8: gift-calculator "send now" helper + hub money links
+    build_money.main()
     import trust_box  # R6A: who wrote it / how we checked, on the main wedding pages
     trust_box.main()
     sys.path.insert(0, str(REPO / "tools" / "convert"))

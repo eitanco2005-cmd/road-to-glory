@@ -93,7 +93,7 @@ async function upload(page, act, name, content) {
       ok(/הכל לחתונה/.test(await page.title()), "hub: title");
       for (const href of ["../tools/wedding-gift/", "../tools/wedding-cost/", "../tools/wedding-timeline/", "../apps/rsvp/", "../apps/seating/", "../apps/invite/", "haavarat-kesef/", "ma-lilbosh/", "rayonot-matana/"])
         ok(await page.locator(`main a[href="${href}"]`).count() > 0, "hub: links " + href);
-      ok(await page.locator('main a[href^="kama-lasim/"]').count() === 8, "hub: links all 8 gift quick-answer pages");
+      ok(new Set(await page.locator('main a[href^="kama-lasim/"]').evaluateAll(as => as.map(a => a.getAttribute("href")))).size === 8, "hub: links all 8 gift quick-answer pages");
       const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
       ok(ld["@graph"].some(x => x["@type"] === "FAQPage") && ld["@graph"].some(x => x["@type"] === "BreadcrumbList"), "hub: FAQ + Breadcrumb JSON-LD");
       ok(!page.errors.length, "hub: no page errors " + page.errors.join("; "));
