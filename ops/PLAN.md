@@ -196,3 +196,9 @@ Wave rule: add directions in waves, max ~3 new workers at a time; after 3–4 we
 Owner asked "who is the audience?". Answer: we were scattered. From now on ONE audience: **Israeli weddings** (guests + couples).
 Guests create weekly search demand and WhatsApp sharing ("כמה לשים בחתונה"); couples pay for time-saving tools (seating, RSVP,
 invitations, planner). All other sections stay live but frozen (no new work) unless they show traction at the Jan review.
+
+## 14. Day-30 retrospective (2026-12-04)
+Result: ₪0 revenue. Site: ~5 real visitors in 30 days → reach failed; product fit untested. Mistakes: built 120+ pages before any
+distribution; spread over too many directions; relied on Google for a brand-new free subdomain; marketplace came last.
+New direction: Etsy (owner's existing shop with 5★/2 sales) is the main channel; pick products by measured Etsy demand (R9);
+website frozen (stays live, no new spend) until it shows demand on its own.
