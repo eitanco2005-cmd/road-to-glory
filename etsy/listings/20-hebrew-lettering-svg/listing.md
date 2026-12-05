@@ -1,6 +1,6 @@
 ---
 slug: 20-hebrew-lettering-svg
-title: Hebrew SVG Bundle, Shalom SVG, Mazel Tov SVG, Chai SVG, Ahava SVG, Shabbat Shalom, Jewish Cut Files for Cricut Silhouette, DXF PNG
+title: Hebrew SVG Bundle, Shalom Mazel Tov Chai Ahava Shabbat Shalom Cut Files, Jewish Lettering for Cricut and Silhouette, dxf png eps
 tags:
 - hebrew svg
 - jewish svg
@@ -114,7 +114,7 @@ description: '12 favorite Hebrew words as clean cut files, spelled right and alr
 
 ## Title
 ```
-Hebrew SVG Bundle, Shalom SVG, Mazel Tov SVG, Chai SVG, Ahava SVG, Shabbat Shalom, Jewish Cut Files for Cricut Silhouette, DXF PNG
+Hebrew SVG Bundle, Shalom Mazel Tov Chai Ahava Shabbat Shalom Cut Files, Jewish Lettering for Cricut and Silhouette, dxf png eps
 ```
 (130/140 characters)
 

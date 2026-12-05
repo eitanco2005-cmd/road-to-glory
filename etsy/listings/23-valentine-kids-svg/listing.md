@@ -1,6 +1,6 @@
 ---
 slug: 23-valentine-kids-svg
-title: Kids Valentine SVG Bundle, Valentines Day SVG for Kids Shirts, Little Love Bug SVG, Heart SVG, Classroom Valentine Cut Files, PNG DXF
+title: Kids Valentine SVG Bundle, Valentines Day Shirt Cut Files for Kids, Little Love Bug, Heart Designs, Classroom Valentine, png dxf
 tags:
 - valentine svg
 - kids valentine svg
@@ -112,7 +112,7 @@ description: 'Sweet, simple Valentine designs for kids'' shirts, class gifts and
 
 ## Title
 ```
-Kids Valentine SVG Bundle, Valentines Day SVG for Kids Shirts, Little Love Bug SVG, Heart SVG, Classroom Valentine Cut Files, PNG DXF
+Kids Valentine SVG Bundle, Valentines Day Shirt Cut Files for Kids, Little Love Bug, Heart Designs, Classroom Valentine, png dxf
 ```
 (133/140 characters)
 

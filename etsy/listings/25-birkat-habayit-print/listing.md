@@ -25,11 +25,10 @@ type: download
 taxonomy_hint: Art & Collectibles > Prints > Digital Prints
 wave: 1
 files:
-- files/Birkat-HaBayit-Home-Blessing-Print-11x14.pdf
-- files/Birkat-HaBayit-Home-Blessing-Print-5x7.pdf
-- files/Birkat-HaBayit-Home-Blessing-Print-8x10.pdf
-- files/Birkat-HaBayit-Home-Blessing-Print-A4-A3.pdf
-- files/Birkat-HaBayit-Home-Blessing-Print-JPG-300dpi.zip
+- files/Birkat-HaBayit-Home-Blessing-Print-JPG-300dpi-cream.zip
+- files/Birkat-HaBayit-Home-Blessing-Print-JPG-300dpi-modern.zip
+- files/Birkat-HaBayit-Home-Blessing-Print-JPG-300dpi-sage.zip
+- files/Birkat-HaBayit-Home-Blessing-Print-PDF-all-sizes.zip
 images:
 - images/01-birkat-habayit-print.jpg
 - images/02-birkat-habayit-print.jpg

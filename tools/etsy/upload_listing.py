@@ -1,6 +1,7 @@
 """Upload one etsy/listings/<dir> as an Etsy digital listing via the relay. Usage: python3 upload_listing.py <dir> [--activate]
 Writes the created listing_id into etsy/listings/<dir>/etsy_id.txt so re-runs skip it."""
 import json, mimetypes, os, re, sys
+import yaml
 sys.path.insert(0, os.path.dirname(__file__))
 from etsy_api import api
 
@@ -31,20 +32,36 @@ def taxonomy_id(md, nodes_cache={}):
     return (full or cands or [None])[0], target
 
 
+def front(md):
+    m = re.match(r"^---\n(.*?)\n---\n", md, re.S)
+    return yaml.safe_load(m.group(1)) if m else {}
+
+
+def tax_exact(path):
+    taxonomy_id("")  # fills cache
+    hits = [i for i, p in taxonomy_id.__defaults__[0]["flat"] if p == path]
+    return hits[0] if hits else None
+
+
 def main(d, activate):
     base = os.path.join(ROOT, d)
     md = open(os.path.join(base, "listing.md")).read()
+    fm = front(md)
     idf = os.path.join(base, "etsy_id.txt")
     title = section(md, "Title"); price = float(section(md, "Price"))
     tags = [t.strip() for t in section(md, "Tags").splitlines() if t.strip()][:13]
     desc = section(md, "Description")
-    tax, cat = taxonomy_id(md)
+    if fm.get("taxonomy_hint"):
+        tax, cat = tax_exact(fm["taxonomy_hint"]), fm["taxonomy_hint"]
+    else:
+        tax, cat = taxonomy_id(md)
+    is_supply = "true" if fm.get("is_supply") else "false"
     if not tax: raise SystemExit(f"no taxonomy match for {cat!r}")
     if os.path.exists(idf):
         lid = int(open(idf).read().strip()); print("exists", lid)
     else:
         form = {"quantity": 999, "title": title, "description": desc, "price": f"{price:.2f}", "who_made": "i_did",
-                "when_made": "made_to_order", "taxonomy_id": tax, "type": "download", "is_supply": "false", "tags": ",".join(tags)}
+                "when_made": "made_to_order", "taxonomy_id": tax, "type": "download", "is_supply": is_supply, "tags": ",".join(tags)}
         r = api("POST", f"/application/shops/{SHOP}/listings", form=form)
         lid = r["listing_id"]; open(idf, "w").write(str(lid)); print("created draft", lid, "tax", tax, cat)
         for i, f in enumerate(sorted(os.listdir(os.path.join(base, "images"))), 1):

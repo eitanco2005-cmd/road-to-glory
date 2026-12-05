@@ -25,11 +25,10 @@ type: download
 taxonomy_hint: Art & Collectibles > Prints > Digital Prints
 wave: 1
 files:
-- files/Shalom-Aleichem-Print-11x14.pdf
-- files/Shalom-Aleichem-Print-5x7.pdf
-- files/Shalom-Aleichem-Print-8x10.pdf
-- files/Shalom-Aleichem-Print-A4-A3.pdf
-- files/Shalom-Aleichem-Print-JPG-300dpi.zip
+- files/Shalom-Aleichem-Print-JPG-300dpi-cream.zip
+- files/Shalom-Aleichem-Print-JPG-300dpi-modern.zip
+- files/Shalom-Aleichem-Print-JPG-300dpi-sage.zip
+- files/Shalom-Aleichem-Print-PDF-all-sizes.zip
 images:
 - images/01-shalom-aleichem-print.jpg
 - images/02-shalom-aleichem-print.jpg

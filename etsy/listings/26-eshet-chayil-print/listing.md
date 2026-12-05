@@ -25,11 +25,10 @@ type: download
 taxonomy_hint: Art & Collectibles > Prints > Digital Prints
 wave: 1
 files:
-- files/Eshet-Chayil-Print-11x14.pdf
-- files/Eshet-Chayil-Print-5x7.pdf
-- files/Eshet-Chayil-Print-8x10.pdf
-- files/Eshet-Chayil-Print-A4-A3.pdf
-- files/Eshet-Chayil-Print-JPG-300dpi.zip
+- files/Eshet-Chayil-Print-JPG-300dpi-cream.zip
+- files/Eshet-Chayil-Print-JPG-300dpi-modern.zip
+- files/Eshet-Chayil-Print-JPG-300dpi-sage.zip
+- files/Eshet-Chayil-Print-PDF-all-sizes.zip
 images:
 - images/01-eshet-chayil-print.jpg
 - images/02-eshet-chayil-print.jpg

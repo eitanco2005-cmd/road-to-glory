@@ -1,6 +1,6 @@
 ---
 slug: 21-wedding-signs-svg
-title: Wedding Sign SVG Bundle, Welcome to our Wedding SVG, Cards and Gifts SVG, Unplugged Ceremony, Table Numbers 1-30 SVG, Cricut Cut Files
+title: Wedding Sign SVG Bundle, Welcome to our Wedding, Cards and Gifts, Unplugged Ceremony, Table Numbers 1-30, Cricut Cut Files, dxf png
 tags:
 - wedding svg
 - wedding sign svg
@@ -115,7 +115,7 @@ description: 'Make your own wedding signs: 14 classic signs in an elegant script
 
 ## Title
 ```
-Wedding Sign SVG Bundle, Welcome to our Wedding SVG, Cards and Gifts SVG, Unplugged Ceremony, Table Numbers 1-30 SVG, Cricut Cut Files
+Wedding Sign SVG Bundle, Welcome to our Wedding, Cards and Gifts, Unplugged Ceremony, Table Numbers 1-30, Cricut Cut Files, dxf png
 ```
 (134/140 characters)
 

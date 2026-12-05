@@ -23,7 +23,8 @@ export default async (req) => {
   const init = { method: req.method, headers };
   if (!["GET", "HEAD"].includes(req.method)) init.body = Buffer.from(await req.arrayBuffer());
   const r = await fetch(target, init);
-  return new Response(await r.arrayBuffer(), { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json", "cache-control": "no-store" } });
+  const nobody = [101, 204, 205, 304].includes(r.status);
+  return new Response(nobody ? null : await r.arrayBuffer(), { status: r.status, headers: { "content-type": r.headers.get("content-type") || "application/json", "cache-control": "no-store" } });
 };
 
 export const config = { path: "/api/etsy" };
