@@ -90,6 +90,22 @@ def main(do_recalc=True):
             continue
         md = md_p.read_text(encoding="utf-8")
         title = block(md, "Title")
+        fm_m = re.match(r"---\n(.*?)\n---\n", md, re.S)
+        if not fm_m:
+            bad("YAML front matter missing")
+        else:
+            import yaml
+            fm = yaml.safe_load(fm_m.group(1))
+            for k in ["title", "tags", "price_ils", "quantity", "who_made", "when_made", "is_supply", "taxonomy_hint", "files", "images", "description"]:
+                if k not in fm:
+                    bad(f"front matter lacks {k}")
+            if fm.get("title") != title or fm.get("tags") != (block(md, "Tags") or "").splitlines():
+                bad("front matter title/tags differ from the listing text")
+            if fm.get("price_ils") != float(block(md, "Price (ILS)") or 0) or fm.get("description") != block(md, "Description"):
+                bad("front matter price/description differ from the listing text")
+            for rel in fm.get("files", []) + fm.get("images", []):
+                if not (d / rel).exists():
+                    bad(f"front matter path missing: {rel}")
         if not title or len(title) > 140:
             bad(f"title length {len(title or '')}")
         for ch in "%:&":
