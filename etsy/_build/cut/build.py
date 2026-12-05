@@ -181,7 +181,7 @@ def guide_pdf(key, ds, report, path):
     head(TITLES[key] + " — START HERE", f"{n} designs · SVG · DXF · PNG 300 dpi · EPS · PDF · single-layer, ready to cut")
     y = para([
         "# What is in your download",
-        f"{TITLES[key].replace(' ', '-')}-SVG.zip  ->  Cricut Design Space, Silhouette Studio (Designer Ed.), Brother ScanNCut, Inkscape",
+        "...-SVG.zip  ->  Cricut Design Space, Silhouette Studio (Designer Ed.), Brother ScanNCut, Inkscape",
         "...-DXF.zip  ->  Silhouette Studio Basic Edition (free version), laser and CNC software",
         "...-PNG-300dpi.zip  ->  transparent background: printable vinyl, sublimation, print then cut, stickers",
         "...-EPS-PDF.zip  ->  Adobe Illustrator, Affinity, CorelDRAW, laser software",

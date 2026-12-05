@@ -22,7 +22,7 @@ who_made: i_did
 when_made: made_to_order
 is_supply: false
 type: download
-taxonomy_hint: Paper & Party Supplies > Paper > Greeting Cards > Valentine's Day Cards
+taxonomy_hint: Paper & Party Supplies > Paper > Greeting Cards > Holiday & Seasonal Cards > Valentines Cards
 wave: 1
 files:
 - files/Valentine-Cards-for-Kids-A4.pdf
@@ -187,7 +187,7 @@ Questions or a file that won't open? Send us a message on Etsy and we'll help.
 ```
 
 ## Category
-Type "valentine card" in the Category box and pick: Paper & Party Supplies > Paper > Greeting Cards > Valentine's Day Cards.
+Type "valentine card" in the Category box and pick: Paper & Party Supplies > Paper > Greeting Cards > Holiday & Seasonal Cards > Valentines Cards.
 
 ## Attributes (fill what Etsy shows; skip the rest)
 - **Type:** Digital download

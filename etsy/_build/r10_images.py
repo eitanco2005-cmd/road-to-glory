@@ -240,9 +240,8 @@ def spec_wedding(x):
     hero_body = (title_block(t, "SVG · Cricut · Silhouette", "Wedding Signs SVG Bundle",
                              "14 classic wedding signs + table numbers 1 to 30. Elegant script, welded and ready to cut.",
                              ["44 designs", "Table numbers 1–30", "SVG DXF PNG EPS PDF", "Commercial use"], width=600) +
-                 board(730, 110, 690, 520, ACRYLIC, dsvg(k, "01-Welcome-to-our-Wedding", "#FFFFFF", 560, 330, "filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))"),
-                       frame=(4, "rgba(255,255,255,.9)"), radius=6).replace("background:", "backdrop-filter:blur(2px);background:#C9B5A5;background-image:") +
-                 easel(730, 110, 690, 520) +
+                 board(730, 110, 690, 560, "linear-gradient(135deg,#BFA898,#A88F7D)", dsvg(k, "01-Welcome-to-our-Wedding", "#FFFFFF", 560, 340),
+                       frame=(14, "#E8DCCB"), radius=4) +
                  board(760, 760, 300, 260, "#FFFFFF", dsvg(k, "T07-Table-Number-7", T["ink"], 150, 190), radius=4) +
                  board(1100, 760, 300, 260, "#FFFFFF", dsvg(k, "02-Cards-and-Gifts", T["ink"], 230, 210), radius=4))
     mock = (f'<div class=cap><h2>Signs your guests will notice</h2><p>White vinyl on acrylic, black on wood or a mirror, gold foil on cardstock</p></div>'

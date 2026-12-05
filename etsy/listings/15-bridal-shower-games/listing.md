@@ -22,7 +22,7 @@ who_made: i_did
 when_made: made_to_order
 is_supply: false
 type: download
-taxonomy_hint: Paper & Party Supplies > Party Supplies > Party Games
+taxonomy_hint: Paper & Party Supplies > Party Supplies > Party Favors & Games > Party Games
 wave: 1
 files:
 - files/Bridal-Shower-Games-A4.pdf
@@ -196,7 +196,7 @@ Questions or a file that won't open? Send us a message on Etsy and we'll help.
 ```
 
 ## Category
-Type "bridal shower games" in the Category box and pick: Paper & Party Supplies > Party Supplies > Party Games.
+Type "bridal shower games" in the Category box and pick: Paper & Party Supplies > Party Supplies > Party Favors & Games > Party Games.
 
 ## Attributes (fill what Etsy shows; skip the rest)
 - **Type:** Digital download
