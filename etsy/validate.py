@@ -3,7 +3,9 @@
 Checks per listing: title <=140, exactly 13 tags each <=20 chars (letters, numbers, spaces), price, description,
 1-5 files each <=20MB, every file opens (xlsx: LibreOffice recalc -> 0 formula errors; pdf: renders; zip: contents ok),
 no website/PayPal links inside files or images' source text, 7-10 images, each exactly 3000x2250 JPG, files/images listed
-in listing.md exist."""
+in listing.md exist.
+R9: prices in ILS (5-200) with a USD-equivalent line, no stale 2026 in titles, AI disclosure present, PLAN.md +
+research/etsy-demand.md exist. Archived listings (etsy/archive/) are not checked."""
 import pathlib
 import re
 import subprocess
@@ -101,11 +103,17 @@ def main(do_recalc=True):
         for t in tags:
             if len(t) > 20 or not TAG_RE.match(t):
                 bad(f"tag {t!r} ({len(t)} chars)")
-        price = block(md, "Price (USD)")
+        price = block(md, "Price (ILS)")
         try:
-            assert 1 <= float(price) <= 100
+            assert 5 <= float(price) <= 200
         except Exception:
-            bad(f"price {price!r}")
+            bad(f"price (ILS) {price!r}")
+        if not re.search(r"≈ \$\d+\.\d\d USD", md):
+            bad("USD equivalent line missing under the ILS price")
+        if title and re.search(r"\b2026\b", title):
+            bad("stale year 2026 in title")
+        if "WHO MADE IT" not in md or "AI tools" not in md:
+            bad("AI-assisted disclosure (WHO MADE IT ... AI tools) missing")
         desc = block(md, "Description") or ""
         for need in ["WHAT YOU GET", "HOW IT WORKS", "INSTANT DOWNLOAD", "No physical item", "AI"]:
             if need.lower() not in desc.lower():
@@ -155,8 +163,8 @@ def main(do_recalc=True):
                 bad(f"{im.name} too big")
             if f"images/{im.name}" not in md:
                 bad(f"{im.name} not listed in listing.md")
-        print(f"  title {len(title or '')}/140 · {len(tags)} tags · ${price} · {len(files)} files · {len(imgs)} images")
-    for p in ["GUIDE-he.md", "CHECKLIST.md", "shop/shop.md", "shop/faq.md", "shop/reply-templates.md"]:
+        print(f"  title {len(title or '')}/140 · {len(tags)} tags · ILS {price} · {len(files)} files · {len(imgs)} images")
+    for p in ["GUIDE-he.md", "CHECKLIST.md", "PLAN.md", "shop/shop.md", "shop/faq.md", "shop/reply-templates.md", "../research/etsy-demand.md"]:
         if not (HERE / p).exists():
             bad(f"missing {p}")
     print("\nRESULT:", "ALL PASSED" if not problems else f"{len(problems)} PROBLEMS")

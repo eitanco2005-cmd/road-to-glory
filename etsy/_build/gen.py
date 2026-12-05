@@ -245,7 +245,7 @@ def spec_wbundle(x):
     s = sc_shots("07-wedding-seating-chart")
     P = s["P"]
     return [
-        I.hero(t, "Wedding Planning Bundle", "Wedding planner + budget tracker + seating chart kit. $19 instead of $27.",
+        I.hero(t, "Wedding Planning Bundle", "Wedding planner + budget tracker + seating chart kit. 45 ILS instead of 59.",
                ["3 products", "Excel + Sheets", "Printables", "Instant download"], [jw["Guests"], w["bud"], s["plan"]],
                landscape=True, kicker="Bundle · save 30%"),
         I.checklist(t, "What's in the bundle", "Three tools, one download",
@@ -260,8 +260,135 @@ def spec_wbundle(x):
     ]
 
 
+# ------------------------------------------------------------------ R9 new listings
+PDF_STEPS = [("Download", "Get the PDFs from your Etsy Purchases page. Instant."), ("Print", "Letter or A4, at 100%. Home printer is fine."),
+             ("Enjoy", "Print again any time you need more copies.")]
+
+
+def spec_budget(x):
+    t = "holiday"
+    xl = f(x["slug"], "Budget-Spreadsheet-2027-EXAMPLE.xlsx")
+    s = dict(dash=xlsx_sheet(xl, "2027 budget dashboard", crop=(0, .62)), mon=xlsx_sheet(xl, "Monthly budget vs actual", crop=(0, .5)),
+             tx=xlsx_sheet(xl, "Transactions", crop=(0, .45)), bill=xlsx_sheet(xl, "Bill tracker", crop=(0, .45)),
+             debt=xlsx_sheet(xl, "Debt payoff tracker", crop=(0, .5)), sav=xlsx_sheet(xl, "Savings goals", crop=(0, .5)))
+    return [
+        I.hero(t, "2027 Budget Spreadsheet", "Monthly budget, bills, debt payoff and savings goals. It all adds up by itself.",
+               ["Excel", "Google Sheets", "Blank + example", "Instant download"], [s["tx"], s["mon"], s["dash"]], landscape=True,
+               kicker="Spreadsheet · 2027"),
+        I.shot(t, "Your year at a glance", "Income, spending, savings rate, balance and debt paid", [s["dash"]],
+               bullets=["Updates by itself", "2 charts", "Savings rate %", "Debt paid so far"]),
+        I.shot(t, "Budget vs actual, every month", "30 categories x 12 months. Over budget turns red.", [s["mon"]]),
+        I.shot(t, "Log transactions in seconds", "Date, category from a list, amount. The month fills in.", [s["tx"]]),
+        I.shot(t, "Never miss a bill", "Recurring bills x 12 months. Unpaid past bills turn red.", [s["bill"]]),
+        I.shot(t, "Debt payoff tracker", "Balance left, % paid and months to go", [s["debt"]]),
+        I.shot(t, "Savings goals & sinking funds", "Progress bars fill up as you save", [s["sav"]]),
+        I.steps(t, "How it works", XLSX_STEPS, footer=NOT_PHYSICAL),
+        I.checklist(t, "Works where you work", "No macros, no add-ins, no bank login", XLSX_COMPAT),
+    ]
+
+
+def spec_tax(x):
+    t = "mitzvah"
+    xl = f(x["slug"], "Self-Employed-Tax-Tracker-2027-EXAMPLE.xlsx")
+    s = dict(dash=xlsx_sheet(xl, "Business dashboard", crop=(0, .62)), inc=xlsx_sheet(xl, "Income log", crop=(0, .4)),
+             exp=xlsx_sheet(xl, "Expense log", crop=(0, .45)), mil=xlsx_sheet(xl, "Mileage log", crop=(0, .4)),
+             pl=xlsx_sheet(xl, "Monthly profit & loss", crop=(0, .5)), cat=xlsx_sheet(xl, "Deductions by category", crop=(0, .6)),
+             q=xlsx_sheet(xl, "Quarterly set-aside", crop=(0, .4)))
+    return [
+        I.hero(t, "Self-Employed Tax Tracker 2027", "Income, expenses, mileage and deductions: ready for tax time.",
+               ["Excel", "Google Sheets", "Blank + example", "Instant download"], [s["exp"], s["cat"], s["dash"]], landscape=True,
+               kicker="Bookkeeping spreadsheet"),
+        I.shot(t, "Business dashboard", "Income, deductions, profit, tax set-aside, miles", [s["dash"]],
+               bullets=["Updates by itself", "Missing receipts count", "Profit margin", "2 charts"]),
+        I.shot(t, "Expense log", "Category list, business-use %, deductible amount calculated", [s["exp"]]),
+        I.shot(t, "Deductions by category", "The page your accountant wants", [s["cat"]]),
+        I.shot(t, "Income log with platform fees", "Etsy, Shopify, clients: gross, fees, net", [s["inc"]]),
+        I.shot(t, "Mileage log", "Trips x your rate = deduction", [s["mil"]]),
+        I.shot(t, "Monthly P&L + quarterly set-aside", "Know what to put aside every quarter", [s["pl"], s["q"]]),
+        I.steps(t, "How it works", XLSX_STEPS, footer=NOT_PHYSICAL),
+        I.checklist(t, "Works where you work", "No macros, no add-ins", XLSX_COMPAT),
+    ]
+
+
+def spec_val(x):
+    t = "valentine"
+    pdf = f(x["slug"], "Valentine-Cards-for-Kids-US-Letter.pdf")
+    P = lambda n: pdf_page(pdf, n)  # noqa: E731
+    return [
+        I.hero(t, "Valentine Cards for Kids", "24 printable classroom Valentines: 12 in color + 12 to color yourself",
+               ["24 cards", "Letter + A4", "To/From lines", "Instant download"], [P(6), P(4), P(3)], kicker="Printable · Classroom"),
+        I.grid(t, "12 designs, 2 styles", "Full color or color-your-own", [(P(n), l) for n, l in
+               [(3, "Color 1–4"), (4, "Color 5–8"), (5, "Color 9–12"), (6, "Coloring 1–4"), (7, "Coloring 5–8"), (8, "Coloring 9–12"),
+                (9, "Draw your own"), (10, "Class list")]], cols=4),
+        I.shot(t, "Cute messages kids love", "You're out of this world! · You're one smart cookie!", [P(3), P(4)]),
+        I.shot(t, "Color-your-own cards", "A Valentine and an activity in one", [P(6), P(7)]),
+        I.shot(t, "Draw your own + class list", "Nobody gets left out", [P(9), P(10)]),
+        I.steps(t, "How it works", [("Print", "Letter or A4, plain paper or card stock."), ("Cut", "4 cards per page, cut on the dashed lines."),
+                                    ("Share", "Write To and From, add a treat.")], footer=NOT_PHYSICAL),
+        I.checklist(t, "Good to know", "One PDF in two paper sizes", [("You get", ["10-page PDF, Letter", "10-page PDF, A4", "24 cards + 4 blank", "Class list page"]),
+                                                                      ("Great for", ["Class exchange", "Preschool & daycare", "Teachers to students", "Homeschool"])]),
+    ]
+
+
+def spec_shower(x):
+    t = "shower"
+    pdf = f(x["slug"], "Bridal-Shower-Games-US-Letter.pdf")
+    P = lambda n: pdf_page(pdf, n)  # noqa: E731
+    return [
+        I.hero(t, "Bridal Shower Games", "11 printable games, 24 bingo cards, host answer sheets. Print and play.",
+               ["11 games", "29 pages", "Letter + A4", "Instant download"], [P(17), P(15), P(2)], kicker="Printable bundle"),
+        I.grid(t, "What's inside", "11 games + host sheets and answer keys", [(P(n), l) for n, l in
+               [(2, "Bingo x24"), (15, "Know the bride"), (17, "He said, she said"), (19, "Would she rather"), (20, "Word scramble"),
+                (21, "Word search"), (22, "Find the guest"), (23, "Advice cards"), (24, "Date night ideas"), (25, "Wishes"),
+                (26, "Prize tags"), (1, "Host guide")]], cols=6),
+        I.shot(t, "Bridal bingo: 24 different cards", "Mark the gifts as the bride opens them", [P(2), P(3)]),
+        I.shot(t, "How well do you know the bride?", "20 questions + a host answer sheet", [P(15), P(27)]),
+        I.shot(t, "He said, she said + would she rather", "Easy laughs, no prep", [P(17), P(19)]),
+        I.shot(t, "Keepsake cards for the bride", "Advice, date night ideas, wishes", [P(23), P(24)]),
+        I.steps(t, "How it works", PDF_STEPS, footer=NOT_PHYSICAL),
+    ]
+
+
+def spec_pesach(x):
+    t = "passover"
+    pdf = f(x["slug"], "Passover-Activity-Pack-2027-US-Letter.pdf")
+    P = lambda n: pdf_page(pdf, n)  # noqa: E731
+    return [
+        I.hero(t, "Passover Activity Pack", "16 printable pages for kids: color, play, hunt the afikoman, ask the Four Questions",
+               ["16 pages", "Ages 4–10", "Letter + A4", "Instant download"], [P(9), P(3), P(1)], kicker="Printable · Pesach 2027"),
+        I.grid(t, "What's inside: 16 pages", "Coloring, puzzles, seder games, answer key", [(P(n), l) for n, l in
+               [(1, "Cover"), (3, "Seder plate"), (4, "Frog"), (5, "Matzah & cup"), (6, "Pyramids"), (7, "Ten plagues"), (8, "Maze"),
+                (9, "Word search"), (10, "Four Questions"), (11, "Afikoman clues"), (12, "Seder bingo"), (14, "Count & write")]], cols=6),
+        I.shot(t, "Coloring pages", "Seder plate with labels, frogs, matzah, pyramids", [P(3), P(4)]),
+        I.shot(t, "Puzzles", "Afikoman maze and word search (answer key included)", [P(8), P(9)]),
+        I.shot(t, "At the seder table", "Four Questions in English + seder bingo", [P(10), P(12)]),
+        I.shot(t, "Afikoman hunt", "8 clue cards to cut out and hide", [P(11)],
+               bullets=["Hide each clue where the last one points", "Afikoman at the end", "Ages 4+ with help"]),
+        I.steps(t, "How it works", PDF_STEPS, footer=NOT_PHYSICAL),
+    ]
+
+
+def spec_cal(x):
+    t = "mitzvah"
+    pdf = f(x["slug"], "2027-Calendar-Jewish-Holidays-US-Letter.pdf")
+    P = lambda n: pdf_page(pdf, n)  # noqa: E731
+    return [
+        I.hero(t, "2027 Jewish Holiday Calendar", "12 monthly pages with every Jewish holiday marked + year at a glance",
+               ["15 pages", "Letter + A4", "5787–5788", "Instant download"], [P(6), P(2), P(1)], kicker="Printable calendar"),
+        I.shot(t, "Holidays in the day boxes", "Passover with both seders, Shavuot, fasts, Israeli days", [P(6)]),
+        I.shot(t, "Fall holidays 5788", "Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah", [P(12)]),
+        I.shot(t, "2027 at a glance", "Color-coded holidays on one page", [P(2)]),
+        I.shot(t, "Full holiday list", "Every date with its weekday", [P(15)]),
+        I.grid(t, "12 monthly pages", "Sunday start, notes, to-do and birthdays boxes", [(P(n), l) for n, l in
+               [(3, "Jan"), (4, "Feb"), (5, "Mar"), (6, "Apr"), (7, "May"), (8, "Jun"), (9, "Jul"), (10, "Aug"), (11, "Sep"), (12, "Oct"),
+                (13, "Nov"), (14, "Dec")]], cols=6),
+        I.steps(t, "How it works", PDF_STEPS, footer=NOT_PHYSICAL),
+    ]
+
+
 SPECS = {"01": spec_pack, "02": spec_party, "03": spec_hbundle, "04": spec_bm, "05": spec_jw, "06": spec_wb, "07": spec_sc,
-         "08": spec_ps, "09": spec_hh, "10": spec_jl, "11": spec_wbundle}
+         "08": spec_ps, "09": spec_hh, "10": spec_jl, "11": spec_wbundle,
+         "12": spec_budget, "13": spec_tax, "14": spec_val, "15": spec_shower, "16": spec_pesach, "17": spec_cal}
 
 
 def listing_md(x):
@@ -271,7 +398,9 @@ def listing_md(x):
     if x.get("onboarding"):
         lines += ["> **This is the FIRST listing** — paste it during Etsy's shop-setup (\"Stock your shop\") step.", ""]
     lines += ["## Title", "```", x["title"], "```", f"({len(x['title'])}/140 characters)", "",
-              "## Price (USD)", "```", f"{x['price']:.2f}", "```", "Quantity: 999 (digital — Etsy suggests this).", "",
+              "## Price (ILS)", "```", f"{x['price_ils']:.2f}", "```",
+              f"≈ ${x['price_ils'] * LS.USD_PER_ILS:.2f} USD (at {1 / LS.USD_PER_ILS:.1f} ILS per USD; the shop's currency is ILS and Etsy shows buyers their own currency).",
+              "Quantity: 999 (digital — Etsy suggests this).", "",
               "## Tags (13 — paste one at a time, press Enter after each)", "```"] + x["tags"] + ["```", "",
               "## Description", "```", LS.description(x), "```", "",
               "## Category", x["category"], "", "## Attributes (fill what Etsy shows; skip the rest)"]
@@ -279,7 +408,7 @@ def listing_md(x):
     lines += ["", "## About this listing (Etsy's questions)",
               "- **Who made it?** I did",
               "- **What is it?** A finished product",
-              "- **When was it made?** Made to order → choose **2020–2026** (or the newest range shown)",
+              "- **When was it made?** Choose **2020–2026** / the newest range shown (2027 if offered)",
               "- **Type:** Digital files",
               "- **AI disclosure:** Etsy asks sellers to be transparent about AI use. If the form asks whether AI/generative tools were used, answer **Yes** — designed by us, AI-assisted. The description already says so (\"WHO MADE IT\").",
               "- **Renewal:** Automatic", "",
@@ -293,7 +422,7 @@ def listing_md(x):
 
 def main(prefixes):
     jobs_all = []
-    todo = [x for x in LS.LISTINGS if not prefixes or any(x["slug"].startswith(p) for p in prefixes)]
+    todo = [x for x in LS.LISTINGS if not x.get("archived") and (not prefixes or any(x["slug"].startswith(p) for p in prefixes))]
     for x in todo:
         spec = SPECS[x["slug"][:2]]
         d = L / x["slug"] / "images"

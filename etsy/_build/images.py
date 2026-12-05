@@ -15,6 +15,8 @@ THEMES = {
     "wedding": dict(bg="#F7F1EC", ink="#3B2F2A", accent="#8A6E5A", gold="#C9A227", soft="#FFFFFF", chip="#EFE5DA"),
     "mitzvah": dict(bg="#EEF1F8", ink="#1F2A4A", accent="#3A4F8C", gold="#C9A227", soft="#FFFFFF", chip="#E3E8F4"),
     "passover": dict(bg="#F5EFE6", ink="#3D2B1F", accent="#7A2E2E", gold="#C9A227", soft="#FFFFFF", chip="#EFE2CF"),
+    "valentine": dict(bg="#FDEEF2", ink="#4A1D2C", accent="#C81E4B", gold="#E58FA6", soft="#FFFFFF", chip="#FFFFFF"),
+    "shower": dict(bg="#F3F5EF", ink="#2F3B30", accent="#4A5F4C", gold="#B8954A", soft="#FFFFFF", chip="#E6EBE1"),
     "holiday": dict(bg="#EEF5EF", ink="#1E3A2B", accent="#2E7D4F", gold="#C9A227", soft="#FFFFFF", chip="#DDEEE2"),
 }
 
