@@ -134,10 +134,10 @@ def designs_grid(theme, key, stems, title, sub, cols=6, color=None, label=True):
 def clean_cut_card(theme, key, stem, bullets):
     t = I.THEMES[theme]
     vb, d, dw, dh = design(key, stem)
-    k = min(820 / dw, 560 / dh)
+    k = min(820 / dw, 330 / dh)
     outline = (f'<svg viewBox="{vb}" width="{dw*k}" height="{dh*k}"><path d="{d}" fill="none" stroke="{t["accent"]}" '
                f'stroke-width="{1.6 / k}"/></svg>')
-    filled = dsvg(key, stem, t["ink"], 820, 560)
+    filled = dsvg(key, stem, t["ink"], 820, 330)
     bl = "".join(f'<div style="font-size:30px;font-weight:700;margin-bottom:24px;padding-left:46px;position:relative">'
                  f'<span style="position:absolute;left:0;color:{t["accent"]};font-size:34px">✓</span>{e(b)}</div>' for b in bullets)
     body = (f'<div class=cap><h2>Clean, single-layer cut files</h2><p>What your machine sees: one welded outline, nothing hidden</p></div>'
@@ -309,13 +309,13 @@ def spec_valentine(x):
     hero_body = (title_block(t, "SVG · Cricut · Silhouette", "Kids Valentine SVG Bundle",
                              "14 sweet phrases + 4 heart shapes for kids' shirts, class gifts and treat bags.",
                              [f"{len(stems)} designs", "SVG DXF PNG EPS PDF", "Single layer", "Commercial use"], width=600) +
-                 tee(720, 120, 420, "#F7C6D3", dsvg(k, "01-Little-Love-Bug", "#C81E4B", 190, 150)) +
-                 tee(1040, 380, 400, "#FFFFFF", dsvg(k, "10-Classroom-Cutie", "#C81E4B", 180, 140)) +
+                 tee(720, 120, 420, "#F7C6D3", dsvg(k, "01-Little-Love-Bug", "#C81E4B", 230, 190)) +
+                 tee(1040, 380, 400, "#FFFFFF", dsvg(k, "10-Classroom-Cutie", "#C81E4B", 220, 170)) +
                  board(740, 700, 300, 300, "#fff", dsvg(k, "17-Arrow-Heart", "#C81E4B", 220, 200), radius=22))
     mock = (f'<div class=cap><h2>Shirts, treat bags and cards</h2><p>Iron-on vinyl for tees, adhesive vinyl for cups and bags</p></div>'
-            + tee(80, 240, 560, "#FFFFFF", dsvg(k, "07-Happy-Valentines-Day", "#C81E4B", 250, 190))
-            + tote(700, 300, 330, "#FBE3EA", dsvg(k, "05-XOXO", "#C81E4B", 230, 120))
-            + mug(1070, 420, 300, "#FFFFFF", dsvg(k, "11-Love-You-More", "#C81E4B", 200, 160)))
+            + tee(80, 240, 560, "#FFFFFF", dsvg(k, "07-Happy-Valentines-Day", "#C81E4B", 300, 250))
+            + tote(700, 300, 330, "#FBE3EA", dsvg(k, "05-XOXO", "#C81E4B", 260, 140))
+            + mug(1070, 420, 300, "#FFFFFF", dsvg(k, "11-Love-You-More", "#C81E4B", 220, 190)))
     return [doc(t, hero_body), doc(t, mock), designs_grid(t, k, stems, f"All {len(stems)} designs", "Phrases + hearts", cols=6, color=T["accent"]),
             clean_cut_card(t, k, "04-Little-Heartbreaker",
                            ["Rounded, kid-friendly letters", "Welded into one layer", "Easy to weed", "No loose tiny pieces",
