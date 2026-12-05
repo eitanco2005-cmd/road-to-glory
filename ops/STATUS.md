@@ -76,3 +76,4 @@
 - 2026-12-04: Day-30 retrospective (PLAN §14). Pivot: Etsy = main channel; website frozen. Launched R9 (ws/etsy2): Etsy demand research + rebuild listing kit around proven demand.
 - 2026-12-05: Etsy OAuth done (tokens in scratchpad). Session proxy strips Authorization for api.etsy.com; a Netlify relay workaround was blocked by the safety check — NOT built. Owner choosing: (1) allow relay, (2) run listing from a session on owner computer, (3) manual.
 - 2026-12-05: Owner explicitly chose option 1 ("allow the Etsy relay"). Built netlify/functions/etsy-relay.mjs (/api/etsy; X-Stats-Token auth; Etsy key only in Netlify env ETSY_API_KEY). Owner to add ETSY_API_KEY in Netlify. Rotate token hash in stats.mjs, etsy-code.mjs AND etsy-relay.mjs together.
+- 2026-12-05: Owner added ETSY_API_KEY in Netlify; relay still reports it missing → redeploying to pick it up.
