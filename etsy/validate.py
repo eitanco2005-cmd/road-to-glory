@@ -5,12 +5,18 @@ Checks per listing: title <=140, exactly 13 tags each <=20 chars (letters, numbe
 no website/PayPal links inside files or images' source text, 7-10 images, each exactly 3000x2250 JPG, files/images listed
 in listing.md exist.
 R9: prices in ILS (5-200) with a USD-equivalent line, no stale 2026 in titles, AI disclosure present, PLAN.md +
-research/etsy-demand.md exist. Archived listings (etsy/archive/) are not checked."""
+research/etsy-demand.md exist. Archived listings (etsy/archive/) are not checked.
+R10: taxonomy_hint must be an EXACT path of Etsy's seller taxonomy (snapshot: _build/etsy_taxonomy.json). Cut-file zips:
+every SVG is paths only (no <text>, <image>, <style>, <use>, scripts or fonts), sized in inches, single layer; DXF/EPS
+well-formed; PNG transparent at 300 dpi; JPG prints >= 1500 px. Cutting-machine listings need FONTS.md (font licences),
+Digital Prints listings need SOURCES.md (text sources)."""
 import pathlib
 import re
 import subprocess
 import sys
 import tempfile
+import json
+import xml.etree.ElementTree as ET
 import zipfile
 
 from PIL import Image
@@ -22,6 +28,8 @@ from clean import offending  # noqa: E402
 ERR_RE = re.compile(r"#(REF!|VALUE!|DIV/0!|NAME\?|N/A|NUM!|NULL!)|Err:\d+")
 TAG_RE = re.compile(r"^[A-Za-z0-9 ]+$")
 problems = []
+TAXONOMY = set(json.loads((HERE / "_build" / "etsy_taxonomy.json").read_text(encoding="utf-8"))["paths"])
+SVG_OK_TAGS = {"svg", "title", "desc", "path", "g"}
 
 
 def bad(msg):
@@ -80,6 +88,63 @@ def check_pdf(path):
     return int(pages.group(1))
 
 
+def check_cut_file(name, data, tmp):
+    """returns a short type label; reports problems with bad()."""
+    ext = pathlib.Path(name).suffix.lower()
+    if ext == ".svg":
+        txt = data.decode("utf-8")
+        try:
+            root = ET.fromstring(txt)
+        except ET.ParseError as ex:
+            bad(f"{name}: SVG does not parse ({ex})")
+            return "svg"
+        tags = {el.tag.split("}")[-1] for el in root.iter()}
+        if tags - SVG_OK_TAGS:
+            bad(f"{name}: SVG has {sorted(tags - SVG_OK_TAGS)} (must be outlined paths only)")
+        paths = [el for el in root.iter() if el.tag.endswith("path")]
+        if len(paths) != 1 or not paths[0].get("d"):
+            bad(f"{name}: expected exactly one (single-layer) path, found {len(paths)}")
+        if not (root.get("width", "").endswith("in") and root.get("height", "").endswith("in") and root.get("viewBox")):
+            bad(f"{name}: SVG lacks a physical size (width/height in inches + viewBox)")
+        if paths and paths[0].get("fill-rule") != "evenodd":
+            bad(f"{name}: path must use fill-rule evenodd")
+        if offending(txt):
+            bad(f"{name}: link inside SVG")
+        return "svg"
+    if ext == ".dxf":
+        txt = data.decode("ascii", "replace")
+        if not txt.startswith("0\nSECTION") or "POLYLINE" not in txt or not txt.rstrip().endswith("EOF"):
+            bad(f"{name}: malformed DXF")
+        return "dxf"
+    if ext == ".eps":
+        txt = data.decode("ascii", "replace")
+        if not txt.startswith("%!PS-Adobe-3.0 EPSF-3.0") or "%%BoundingBox:" not in txt or "curveto" not in txt:
+            bad(f"{name}: malformed EPS")
+        if offending(txt):
+            bad(f"{name}: link inside EPS")
+        return "eps"
+    if ext == ".png":
+        import io
+        with Image.open(io.BytesIO(data)) as im:
+            dpi = im.info.get("dpi", (0, 0))[0]
+            if im.mode != "RGBA" or abs(dpi - 300) > 1:
+                bad(f"{name}: PNG must be RGBA at 300 dpi (got {im.mode}, {dpi})")
+            elif im.getchannel("A").getextrema()[0] != 0:
+                bad(f"{name}: PNG background is not transparent")
+        return "png"
+    if ext in (".jpg", ".jpeg"):
+        import io
+        with Image.open(io.BytesIO(data)) as im:
+            if min(im.size) < 1500:
+                bad(f"{name}: JPG too small for printing {im.size}")
+        return "jpg"
+    if ext == ".txt":
+        if offending(data.decode("utf-8", "ignore")):
+            bad(f"{name}: link inside text file")
+        return "txt"
+    return None
+
+
 def main(do_recalc=True):
     listings = sorted(p for p in (HERE / "listings").iterdir() if p.is_dir())
     for d in listings:
@@ -103,6 +168,12 @@ def main(do_recalc=True):
                 bad("front matter title/tags differ from the listing text")
             if fm.get("price_ils") != float(block(md, "Price (ILS)") or 0) or fm.get("description") != block(md, "Description"):
                 bad("front matter price/description differ from the listing text")
+            if fm.get("taxonomy_hint") not in TAXONOMY:
+                bad(f"taxonomy_hint is not an exact Etsy taxonomy path: {fm.get('taxonomy_hint')!r}")
+            if "Cutting Machine Files" in str(fm.get("taxonomy_hint")) and not (d / "FONTS.md").exists():
+                bad("cut-file listing needs FONTS.md (font licences)")
+            if "Digital Prints" in str(fm.get("taxonomy_hint")) and not (d / "SOURCES.md").exists():
+                bad("print listing needs SOURCES.md (text sources)")
             for rel in fm.get("files", []) + fm.get("images", []):
                 if not (d / rel).exists():
                     bad(f"front matter path missing: {rel}")
@@ -157,8 +228,14 @@ def main(do_recalc=True):
                     z = zipfile.ZipFile(f)
                     if z.testzip():
                         bad(f"{f.name}: corrupt zip")
+                    kinds = {}
                     for n in z.namelist():
-                        sub = pathlib.Path(tmp) / n
+                        if n.endswith("/"):
+                            continue
+                        k = check_cut_file(n, z.read(n), tmp)
+                        if k:
+                            kinds[k] = kinds.get(k, 0) + 1
+                        sub = pathlib.Path(tmp) / pathlib.Path(n).name
                         sub.write_bytes(z.read(n))
                         if sub.suffix == ".xlsx":
                             check_xlsx_text(sub)
@@ -166,6 +243,8 @@ def main(do_recalc=True):
                             print(f"  {f.name}/{n}: recalc {e} errors")
                         elif sub.suffix == ".pdf":
                             check_pdf(sub)
+                    if kinds:
+                        print(f"  {f.name}: " + ", ".join(f"{v} {k}" for k, v in sorted(kinds.items())) + " checked")
                 else:
                     bad(f"{f.name}: unexpected type")
         imgs = sorted((d / "images").glob("*.jpg"))

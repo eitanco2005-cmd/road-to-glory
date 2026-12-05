@@ -393,6 +393,10 @@ SPECS = {"01": spec_pack, "02": spec_party, "03": spec_hbundle, "04": spec_bm, "
          "12": spec_budget, "13": spec_tax, "14": spec_val, "15": spec_shower, "16": spec_pesach, "17": spec_cal}
 
 
+import r10_images  # noqa: E402  (R10: SVG bundles + Hebrew prints)
+SPECS.update(r10_images.SPECS)
+
+
 def listing_md(x):
     files = [p.name for p in LS.files_of(x["slug"])]
     imgs = sorted(p.name for p in (L / x["slug"] / "images").glob("*.jpg"))

@@ -136,7 +136,7 @@ def description(x):
         out += ["", "★ QUESTIONS"]
         for q, a in x["faq"]:
             out += [f"Q: {q}", f"A: {a}"]
-    out += ["", "★ LICENSE", LICENSE, "", "★ WHO MADE IT", AI_NOTE, "",
+    out += ["", "★ LICENSE", x.get("license", LICENSE), "", "★ WHO MADE IT", x.get("ai_note", AI_NOTE), "",
             "Questions or a file that won't open? Send us a message on Etsy and we'll help."]
     return "\n".join(out)
 
@@ -427,7 +427,7 @@ add(
     tags=["kids valentines", "classroom valentine", "valentine cards", "printable valentine", "school valentines",
           "valentine for kids", "coloring valentine", "valentines day", "class valentines", "kids valentine card",
           "teacher valentine", "preschool valentine", "valentine exchange"],
-    category="Type \"valentine card\" in the Category box and pick: Paper & Party Supplies > Paper > Greeting Cards > Valentine's Day Cards.",
+    category="Type \"valentine card\" in the Category box and pick: Paper & Party Supplies > Paper > Greeting Cards > Holiday & Seasonal Cards > Valentines Cards.",
     attributes={"Type": "Digital download", "Occasion": "Valentine's Day", "Holiday": "Valentine's Day", "Recipient": "Children / Unisex kids"},
     intro="Print, cut, write the names, done. 12 cute Valentine designs with fun messages, in full color and as "
           "color-your-own coloring cards, for the whole class exchange. Original hand-drawn style art: heart, rocket, "
@@ -453,7 +453,7 @@ add(
     tags=["bridal shower games", "bridal shower bingo", "shower games", "bride to be", "wedding shower game",
           "he said she said", "would she rather", "bridal shower", "bachelorette games", "know the bride",
           "wedding games", "shower printable", "bridal party"],
-    category="Type \"bridal shower games\" in the Category box and pick: Paper & Party Supplies > Party Supplies > Party Games.",
+    category="Type \"bridal shower games\" in the Category box and pick: Paper & Party Supplies > Party Supplies > Party Favors & Games > Party Games.",
     attributes={"Type": "Digital download", "Occasion": "Bridal shower", "Style (if asked)": "Botanical / Minimalist"},
     intro="Everything to keep a bridal shower fun, in one print-ready download: 11 games, 24 different bingo cards, host "
           "answer sheets and answer keys. Simple sage-green botanical style that fits most shower themes. "
@@ -542,7 +542,194 @@ by_slug("11-wedding-planning-bundle")["intro"] = (
 
 CAL = "Paper & Party Supplies > Paper > Calendars & Planners"
 TAXONOMY = {"04": CAL, "05": CAL, "06": CAL, "07": CAL, "08": CAL, "11": CAL, "12": CAL, "13": CAL, "17": CAL,
-            "14": "Paper & Party Supplies > Paper > Greeting Cards > Valentine's Day Cards",
-            "15": "Paper & Party Supplies > Party Supplies > Party Games",
+            "14": "Paper & Party Supplies > Paper > Greeting Cards > Holiday & Seasonal Cards > Valentines Cards",
+            "15": "Paper & Party Supplies > Party Supplies > Party Favors & Games > Party Games",
             "16": "Books, Movies & Music > Books > Coloring Books"}
 WAVE = {"12": 1, "14": 1, "06": 1, "17": 1, "13": 1, "15": 1, "07": 1, "05": 1, "11": 1, "16": 2, "08": 2, "04": 3}
+
+
+# =============================================================================== R10 (Dec 2026): SVG cut files + Hebrew prints
+CUT_LICENSE = ("Personal use AND small-business use: you may make and sell up to 250 finished physical items per design "
+               "(shirts, mugs, signs, decals, cards). Please do not resell, share or upload the files themselves or edited "
+               "versions, and do not use them for print-on-demand or digital products. The lettering uses fonts under the "
+               "SIL Open Font License, which allows this.")
+CUT_AI = ("Designed by our shop. Lettering is set in open-licensed fonts (SIL OFL); the layouts, shapes and the conversion "
+          "to cut paths were made with the help of AI tools and our own code, then checked by us: every file test-rendered, "
+          "letters welded into one layer, and every design checked for overlaps, loose tiny pieces and hairlines.")
+PRINT_AI = ("Designed by our shop with the help of AI tools and our own code. The Hebrew text comes from cited sources "
+            "(see the description), and every page was checked by us: the text read back from each PDF letter by letter "
+            "and every vowel mark checked by eye.")
+CUT_HOW = ["Buy, then download the 5 files from Etsy (You > Purchases and reviews > Download files).",
+           "Unzip the file for your software (Windows: right-click > Extract All; Mac: double-click).",
+           "Cricut Design Space: Upload > Upload Image > choose an SVG > Add to Canvas. Silhouette Studio Basic: File > Open > DXF.",
+           "Resize, cut, weed. Every design is one welded layer. Mirror the design for iron-on (HTV)."]
+CUT_COMPAT = ("Cricut Design Space (Maker, Explore, Joy), Silhouette Studio (DXF in the free Basic Edition, SVG in Designer "
+              "Edition), Brother ScanNCut, Inkscape, Adobe Illustrator, Affinity, CorelDRAW, LightBurn and other laser "
+              "software. You need a computer, tablet or phone app that can unzip files.")
+CUT_FORMATS = ["SVG (single layer, all text converted to paths) · DXF · PNG 300 dpi with transparent background · EPS · PDF",
+               "5 downloads: SVG.zip, DXF.zip, PNG.zip, EPS-PDF.zip and a START HERE PDF (catalog, how to upload, license)"]
+CUT_CAT = ("Type \"svg\" in the Category box and pick: Craft Supplies & Tools > Patterns & How To > Craft Machine Files > "
+           "Cutting Machine Files.")
+CUT_ATTR = {"Type": "Digital download", "Craft type (if asked)": "Vinyl / Cutting machine", "Software (if asked)": "Cricut Design Space, Silhouette Studio"}
+
+add(
+    slug="20-hebrew-lettering-svg", n=20, theme="judaica",
+    title="Hebrew SVG Bundle, Shalom SVG, Mazel Tov SVG, Chai SVG, Ahava SVG, Shabbat Shalom, Jewish Cut Files for Cricut Silhouette, DXF PNG",
+    tags=["hebrew svg", "jewish svg", "shalom svg", "mazel tov svg", "chai svg", "hebrew cut file", "judaica svg",
+          "cricut svg", "shabbat shalom svg", "hebrew letters", "silhouette svg", "jewish gift diy", "hebrew word svg"],
+    category=CUT_CAT, attributes=dict(CUT_ATTR, **{"Holiday (if asked)": "Hanukkah / Rosh Hashanah / Passover"}),
+    intro="12 favorite Hebrew words as clean cut files, spelled right and already in the correct right-to-left order: "
+          "Shalom, Ahava, Mazel Tov, Chai, L'Chaim, Shabbat Shalom, Toda, Bruchim HaBaim, Bayit, Simcha, Am Yisrael Chai "
+          "and Shana Tova. Each word comes twice: Hebrew only, and Hebrew with the English transliteration underneath.",
+    inside=["24 designs: 12 words x 2 styles (Hebrew only / Hebrew + English)",
+            "Words: שלום Shalom · אהבה Ahava · מזל טוב Mazel Tov · חי Chai · לחיים L'Chaim · שבת שלום Shabbat Shalom · "
+            "תודה Toda · ברוכים הבאים Bruchim HaBaim · בית Bayit · שמחה Simcha · עם ישראל חי Am Yisrael Chai · שנה טובה Shana Tova",
+            "Bold, classic Hebrew letters that weed easily, cut down to about 3 in (7.5 cm) wide",
+            "START HERE guide: catalog of all designs with the smallest size we recommend for each"],
+    formats=CUT_FORMATS, how=CUT_HOW, compat=CUT_COMPAT, license=CUT_LICENSE, ai_note=CUT_AI,
+    faq=[("Is the Hebrew correct?", "Yes. Every word was checked letter by letter against standard spelling, and the letters are already in right-to-left order. Just upload and cut."),
+         ("Do I need a Hebrew font?", "No. Every letter is already a cut path, so the files work on any computer."),
+         ("Is it one layer?", "Yes. Each design is one welded layer with true holes inside the letters, nothing to fix before cutting.")],
+)
+
+add(
+    slug="21-wedding-signs-svg", n=21, theme="wedding",
+    title="Wedding Sign SVG Bundle, Welcome to our Wedding SVG, Cards and Gifts SVG, Unplugged Ceremony, Table Numbers 1-30 SVG, Cricut Cut Files",
+    tags=["wedding svg", "wedding sign svg", "welcome sign svg", "table numbers svg", "cards and gifts svg", "unplugged ceremony",
+          "wedding cut files", "cricut wedding", "wedding decor diy", "wedding signage", "mr and mrs svg", "reserved sign svg",
+          "just married svg"],
+    category=CUT_CAT, attributes=dict(CUT_ATTR, **{"Occasion (if asked)": "Wedding"}),
+    intro="Make your own wedding signs: 14 classic signs in an elegant script, plus table numbers 1 to 30. Every sign is "
+          "already welded into one clean layer, so the script letters cut as one piece with no overlapping lines. "
+          "White vinyl on acrylic, black on wood or a mirror, gold on a chalkboard.",
+    inside=["Welcome to our Wedding · Cards & Gifts · Unplugged Ceremony · Find your Seat · Choose a Seat, Not a Side",
+            "Please Sign our Guestbook · Mr & Mrs · Better Together · Love is Sweet, Take a Treat · In Loving Memory",
+            "Cheers · Reserved · Just Married · Head Table",
+            "Table numbers 1 to 30 (each number its own file)",
+            "START HERE guide: catalog of all 44 designs with the smallest size we recommend for each"],
+    formats=CUT_FORMATS, how=CUT_HOW, compat=CUT_COMPAT, license=CUT_LICENSE, ai_note=CUT_AI,
+    faq=[("Can I add our names or date?", "The files are not personalized. Add names in Design Space with any font, or message us and we will tell you how."),
+         ("How big can I cut them?", "Any size: they are vectors. The guide lists the smallest size we recommend for each sign (for example 10 in for the long unplugged text)."),
+         ("Is the script welded?", "Yes, every sign is one welded layer, so the letters will not cut through each other.")],
+)
+
+add(
+    slug="22-jewish-holidays-svg", n=22, theme="mitzvah",
+    title="Jewish Holiday SVG Bundle, Shabbat Shalom SVG, Passover SVG, Purim SVG, Hanukkah SVG, Seder Plate Labels, Hebrew Cut Files for Cricut",
+    tags=["jewish svg", "passover svg", "purim svg", "hanukkah svg", "shabbat shalom svg", "seder plate svg", "jewish holiday svg",
+          "hebrew svg", "rosh hashanah svg", "star of david svg", "judaica cut file", "pesach svg", "chag sameach"],
+    category=CUT_CAT, attributes=dict(CUT_ATTR, **{"Holiday (if asked)": "Passover / Hanukkah / Rosh Hashanah"}),
+    intro="One bundle for the whole Jewish year, in English and in Hebrew: Shabbat Shalom, Chag Sameach, Happy Passover, "
+          "Happy Purim, Happy Hanukkah and Shana Tova, plus six seder plate labels, Elijah's Cup, Afikoman, Matzah and a "
+          "Star of David. Hebrew spelled correctly and already in right-to-left order.",
+    inside=["Shabbat Shalom (English with Star of David + Hebrew שבת שלום)",
+            "Chag Sameach + חג שמח · Happy Passover + פסח שמח · Happy Purim (crown) + פורים שמח · Happy Hanukkah (menorah) + חנוכה שמח",
+            "Shana Tova (apple) + שנה טובה · Let My People Go · Hamantaschen · Star of David",
+            "Seder plate labels in Hebrew + English: Zeroa זרוע · Beitzah ביצה · Karpas כרפס · Maror מרור · Charoset חרוסת · Chazeret חזרת",
+            "Elijah's Cup + כוס אליהו · Afikoman + אפיקומן · Matzah + מצה",
+            "24 designs + START HERE guide with the smallest size we recommend for each"],
+    formats=CUT_FORMATS, how=CUT_HOW, compat=CUT_COMPAT, license=CUT_LICENSE, ai_note=CUT_AI,
+    faq=[("Is the Hebrew correct?", "Yes, every word was checked letter by letter against standard spelling and is already in right-to-left order."),
+         ("What can I make?", "Shabbat challah covers and mugs, afikoman bags, seder plate labels, Purim shirts, Hanukkah gift bags, Rosh Hashanah cards."),
+         ("Passover 2027?", "Passover begins the evening of Wednesday, April 21, 2027; Purim is March 23, 2027.")],
+)
+
+add(
+    slug="23-valentine-kids-svg", n=23, theme="valentine",
+    title="Kids Valentine SVG Bundle, Valentines Day SVG for Kids Shirts, Little Love Bug SVG, Heart SVG, Classroom Valentine Cut Files, PNG DXF",
+    tags=["valentine svg", "kids valentine svg", "valentines day svg", "heart svg", "love bug svg", "valentine shirt svg",
+          "cricut valentine", "classroom valentine", "valentine cut file", "xoxo svg", "be mine svg", "heart png",
+          "toddler valentine"],
+    category=CUT_CAT, attributes=dict(CUT_ATTR, **{"Holiday (if asked)": "Valentine's Day"}),
+    intro="Sweet, simple Valentine designs for kids' shirts, class gifts and treat bags. 14 phrases in round, easy-to-weed "
+          "letters plus 4 heart shapes. Every design is one welded layer, ready to cut in iron-on or adhesive vinyl.",
+    inside=["Little Love Bug · Mama's Valentine · Daddy's Valentine · Little Heartbreaker · XOXO · Be Mine",
+            "Happy Valentine's Day · Sweeter than Candy · Lots of Love · Classroom Cutie · Love You More · One Loved Kid · Cupid's Helper",
+            "Hearts: solid heart, heart outline, heart with arrow, two hearts, three hearts",
+            "18 designs + START HERE guide with the smallest size we recommend for each"],
+    formats=CUT_FORMATS, how=CUT_HOW, compat=CUT_COMPAT, license=CUT_LICENSE, ai_note=CUT_AI,
+    faq=[("What size for a kid's shirt?", "About 7 to 9 in wide for kids, 5 to 6 in for toddlers. The guide lists the smallest size for each design."),
+         ("Can I sell shirts I make?", "Yes, up to 250 finished items per design. Please don't sell or share the files."),
+         ("Will I get it in time?", "Yes, it is an instant download. Valentine's Day is Sunday, February 14, 2027.")],
+)
+
+PRINT_FORMATS = ["4 PDFs: 5x7 in, 8x10 in, 11x14 in, and A4 + A3 (each size in all 3 designs)",
+                 "JPG zip: every size and design as a 300 dpi JPG (15 images) for print shops and online printers"]
+PRINT_HOW = ["Buy, then download the 5 files from Etsy (You > Purchases and reviews > Download files).",
+             "Open the PDF for your frame size, or send the JPG to a print shop or online photo printer.",
+             "Print at 100% / \"Actual size\" on card stock or matte photo paper, then frame."]
+PRINT_COMPAT = ("Any PDF reader; any home printer for 5x7, 8x10 and A4. For 11x14 and A3 use a large-format printer or a print shop. "
+                "No editing software needed.")
+PRINT_CAT = "Type \"digital print\" in the Category box and pick: Art & Collectibles > Prints > Digital Prints."
+PRINT_ATTR = {"Type": "Digital download", "Orientation": "Portrait", "Subject (if asked)": "Religious / Typography",
+              "Room (if asked)": "Entryway / Living room / Dining room", "Framing": "Unframed"}
+PRINT_LICENSE = "Personal use only. Print as many copies as you like for your own home and as gifts. Please do not resell, share or post the files."
+
+add(
+    slug="24-shalom-aleichem-print", n=24, theme="print",
+    title="Shalom Aleichem Print, Hebrew Wall Art Printable, Shabbat Song with Nikud, Jewish Home Decor, Judaica Printable 8x10 11x14 A4 A3",
+    tags=["shalom aleichem", "hebrew wall art", "jewish wall art", "judaica print", "shabbat decor", "hebrew print",
+          "jewish home decor", "shabbat printable", "hebrew nikud", "jewish gift", "dining room art", "printable wall art",
+          "hebrew typography"],
+    category=PRINT_CAT, attributes=PRINT_ATTR,
+    intro="Shalom Aleichem, the song that welcomes Shabbat every Friday night, as an elegant Hebrew print for your dining "
+          "room. All four verses with full niqqud (vowels), carefully checked against the Koren Siddur. 3 designs, 5 sizes, "
+          "print at home tonight.",
+    inside=["3 designs: Cream & Gold (with an English line), Modern Black & White, Sage Botanical",
+            "5 sizes: 5x7, 8x10, 11x14 in, A4 and A3",
+            "Full text with niqqud: שָׁלוֹם עֲלֵיכֶם · בּוֹאֲכֶם לְשָׁלוֹם · בָּרְכוּנִי לְשָׁלוֹם · צֵאתְכֶם לְשָׁלוֹם",
+            "Text source: Koren Shalem Siddur (Ashkenaz wording)"],
+    formats=PRINT_FORMATS, how=PRINT_HOW, compat=PRINT_COMPAT, license=PRINT_LICENSE, ai_note=PRINT_AI,
+    faq=[("Is the Hebrew checked?", "Yes. The text follows the Koren Siddur letter for letter, and every page was read back and checked, vowels included."),
+         ("Is a frame included?", "No, this is a printable file. All sizes fit standard frames."),
+         ("Sefard wording?", "The print uses the Ashkenazi wording (בָּרְכוּנִי). Message us if you need the Sefard version (בָּרְכוּנוּ).")],
+)
+
+add(
+    slug="25-birkat-habayit-print", n=25, theme="print",
+    title="Birkat HaBayit Printable, Hebrew Home Blessing Print, Jewish Housewarming Gift, Judaica Wall Art, Hebrew Entryway Sign, 8x10 A4 PDF",
+    tags=["birkat habayit", "home blessing", "hebrew blessing", "jewish home decor", "housewarming gift", "judaica print",
+          "hebrew wall art", "entryway sign", "jewish blessing", "hebrew printable", "jewish gift", "new home blessing",
+          "hebrew typography"],
+    category=PRINT_CAT, attributes=PRINT_ATTR,
+    intro="Birkat HaBayit, the traditional Jewish blessing for the home, for your entryway: 'In this place let there be "
+          "blessing and peace.' The common five-line text, as it is traditionally written, in 3 designs and 5 sizes. "
+          "A thoughtful housewarming gift you can print today.",
+    inside=["3 designs: Cream & Gold (with English translation), Modern Black & White, Sage Botanical",
+            "5 sizes: 5x7, 8x10, 11x14 in, A4 and A3",
+            "Text: בזה השער לא יבוא צער · בזאת הדירה לא תבוא צרה · בזאת הדלת לא תבוא בהלה · בזאת המחלקה לא תבוא מחלוקת · בזה המקום תהיה ברכה ושלום"],
+    formats=PRINT_FORMATS, how=PRINT_HOW, compat=PRINT_COMPAT, license=PRINT_LICENSE, ai_note=PRINT_AI,
+    faq=[("Why no vowels (niqqud)?", "Birkat HaBayit is traditionally written without vowels, as on most plaques."),
+         ("Which version is it?", "The common five-line version. Some plaques have slightly different wording; this one was checked against several published versions."),
+         ("Is a frame included?", "No, this is a printable file. All sizes fit standard frames.")],
+)
+
+add(
+    slug="26-eshet-chayil-print", n=26, theme="print",
+    title="Eshet Chayil Print, Woman of Valor Hebrew Wall Art, Proverbs 31 Printable with Nikud, Jewish Gift for Mom or Bride, Judaica 8x10 A4",
+    tags=["eshet chayil", "woman of valor", "proverbs 31 print", "hebrew wall art", "jewish gift for mom", "judaica print",
+          "jewish mothers day", "hebrew printable", "jewish bride gift", "bible verse print", "hebrew nikud", "jewish wall art",
+          "shabbat decor"],
+    category=PRINT_CAT, attributes=PRINT_ATTR,
+    intro="Eshet Chayil, A Woman of Valor (Proverbs 31:10, 29), as a beautiful Hebrew print with full niqqud: a meaningful "
+          "gift for a mother, wife, bride or grandmother. The Hebrew follows the Leningrad Codex letter for letter. "
+          "3 designs, 5 sizes.",
+    inside=["3 designs: Cream & Gold (with the English verses), Modern Black & White, Sage Botanical",
+            "5 sizes: 5x7, 8x10, 11x14 in, A4 and A3",
+            "Text: אֵשֶׁת־חַיִל מִי יִמְצָא וְרָחֹק מִפְּנִינִים מִכְרָהּ · רַבּוֹת בָּנוֹת עָשׂוּ חָיִל וְאַתְּ עָלִית עַל־כֻּלָּנָה",
+            "English (Cream design): A woman of valour who can find? For her price is far above rubies. Many daughters have done valiantly, but thou excellest them all."],
+    formats=PRINT_FORMATS, how=PRINT_HOW, compat=PRINT_COMPAT, license=PRINT_LICENSE, ai_note=PRINT_AI,
+    faq=[("Where is the text from?", "Hebrew: Proverbs 31:10 and 31:29 from the Leningrad Codex. English: the 1917 JPS translation."),
+         ("Can I add a name?", "The files are not personalized. Message us if you would like a version with a name."),
+         ("Is a frame included?", "No, this is a printable file. All sizes fit standard frames.")],
+)
+
+PRICE_ILS.update({"20": 12, "21": 15, "22": 12, "23": 9, "24": 15, "25": 15, "26": 15})
+CUT_TAX = "Craft Supplies & Tools > Patterns & How To > Craft Machine Files > Cutting Machine Files"
+PRINT_TAX = "Art & Collectibles > Prints > Digital Prints"
+TAXONOMY.update({"20": CUT_TAX, "21": CUT_TAX, "22": CUT_TAX, "23": CUT_TAX, "24": PRINT_TAX, "25": PRINT_TAX, "26": PRINT_TAX})
+WAVE.update({"20": 1, "21": 1, "22": 2, "23": 1, "24": 1, "25": 1, "26": 1})
+for _x in LISTINGS:
+    if _x["slug"][:2] in {"20", "21", "22", "23", "24", "25", "26"}:
+        _x["archived"] = False
+        _x["price_ils"] = PRICE_ILS[_x["slug"][:2]]

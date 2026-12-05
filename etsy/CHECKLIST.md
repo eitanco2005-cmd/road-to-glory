@@ -21,6 +21,17 @@ Each `listings/NN-…/listing.md` holds the title, ILS price, 13 tags, descripti
 - [ ] 05 Jewish Wedding Planner: ₪29
 - [ ] 11 Wedding Planning Bundle: ₪45
 
+## R10 test batch: new categories (list with wave 1; measure 14 days)
+- [ ] 23 Kids Valentine SVG Bundle: ₪9 (cut files; season ends Feb 14)
+- [ ] 21 Wedding Signs SVG Bundle: ₪15 (cut files)
+- [ ] 20 Hebrew Lettering SVG Bundle: ₪12 (cut files)
+- [ ] 24 Shalom Aleichem Print: ₪15 (digital print)
+- [ ] 25 Birkat HaBayit Print: ₪15 (digital print)
+- [ ] 26 Eshet Chayil Print: ₪15 (digital print)
+- [ ] (wave 2, ~Feb 1) 22 Jewish Holidays SVG Bundle: ₪12 (Purim Mar 23, Passover Apr 21)
+- Category for cut files: Craft Supplies & Tools > Patterns & How To > Craft Machine Files > Cutting Machine Files.
+  Prints: Art & Collectibles > Prints > Digital Prints. (Exact paths, checked against Etsy's live taxonomy.)
+
 ## Wave 2 (around Feb 1, 2027)
 - [ ] 16 Passover Activity Pack for Kids: ₪15
 - [ ] 08 Passover Seder Planner: ₪19

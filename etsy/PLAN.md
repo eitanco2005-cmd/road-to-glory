@@ -77,3 +77,16 @@ Kill means **deactivate**, not delete, so the stats are kept. Record every chang
      `is_supply=false`, `type=download`, and the taxonomy id found by searching the category name.
    - Upload images in order, then upload files.
    - Activate in the wave order above.
+
+## 7. R10 category test (SVG cut files + Hebrew prints), added Dec 5
+Goal: find out whether non-spreadsheet categories pull views for this shop. 7 listings (20–26), all built and checked in
+code. Judge them with §4, plus one category-level rule after 21 days in search:
+
+| Category | Listings | Signal that it works | If it works | If it doesn't |
+|---|---|---|---|---|
+| SVG cut files | 20, 21, 22, 23 | ≥ 2 of the 4 get ≥ 25 views, or any order | Build the next 3–4 bundles (Bar/Bat Mitzvah, Hanukkah 2027 in Oct, baby/Hebrew names) | Keep the best one, deactivate the rest |
+| Hebrew wall prints | 24, 25, 26 | favorites ≥ 3 on any print, or any order | Add 3–4 texts (Modeh Ani, Tefilat HaDerech, Priestly Blessing, Hebrew name prints) | Keep Birkat HaBayit (gift demand), deactivate the rest |
+
+Notes: SVG buyers sort by price and bundle size, so these are priced low (₪9–15 ≈ $3–5) with a small-business licence
+(up to 250 items per design), which is the norm in this category. Prints are ₪15 ≈ $5, the bottom of the $5–10 band
+for Judaica printables.
