@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12857b"/><stop offset="1" stop-color="#0b5a53"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#bg)"/>
+  <!-- planner sheet -->
+  <g transform="translate(250 205)">
+    <rect x="0" y="0" width="500" height="590" rx="46" fill="#fffaf0"/>
+    <rect x="0" y="0" width="500" height="120" rx="46" fill="#f0b44c"/>
+    <rect x="0" y="74" width="500" height="46" fill="#f0b44c"/>
+    <circle cx="120" cy="0" r="26" fill="#fffaf0" stroke="#0b5a53" stroke-width="14"/>
+    <circle cx="380" cy="0" r="26" fill="#fffaf0" stroke="#0b5a53" stroke-width="14"/>
+    <!-- check rows -->
+    <g stroke="#0b5a53" stroke-width="22" stroke-linecap="round" fill="none">
+      <path d="M70 215 l28 28 l50 -56"/><line x1="200" y1="215" x2="420" y2="215"/>
+      <path d="M70 325 l28 28 l50 -56"/><line x1="200" y1="325" x2="380" y2="325"/>
+      <line x1="200" y1="435" x2="400" y2="435"/>
+    </g>
+    <rect x="66" y="405" width="62" height="62" rx="12" fill="none" stroke="#0b5a53" stroke-width="16"/>
+  </g>
+  <!-- plus badge -->
+  <circle cx="742" cy="742" r="150" fill="#f0b44c" stroke="#fffaf0" stroke-width="22"/>
+  <g stroke="#0b5a53" stroke-width="44" stroke-linecap="round"><line x1="742" y1="672" x2="742" y2="812"/><line x1="672" y1="742" x2="812" y2="742"/></g>
+</svg>
