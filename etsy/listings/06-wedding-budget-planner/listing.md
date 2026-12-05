@@ -6,10 +6,11 @@ Wedding Budget Planner Spreadsheet, Wedding Budget Tracker, Vendor Quote Compari
 ```
 (133/140 characters)
 
-## Price (USD)
+## Price (ILS)
 ```
-7.00
+15.00
 ```
+≈ $5.00 USD (at 3.0 ILS per USD; the shop's currency is ILS and Etsy shows buyers their own currency).
 Quantity: 999 (digital — Etsy suggests this).
 
 ## Tags (13 — paste one at a time, press Enter after each)
@@ -83,7 +84,7 @@ Type "wedding planner" in the Category box and pick: Paper & Party Supplies > Pa
 ## About this listing (Etsy's questions)
 - **Who made it?** I did
 - **What is it?** A finished product
-- **When was it made?** Made to order → choose **2020–2026** (or the newest range shown)
+- **When was it made?** Choose **2020–2026** / the newest range shown (2027 if offered)
 - **Type:** Digital files
 - **AI disclosure:** Etsy asks sellers to be transparent about AI use. If the form asks whether AI/generative tools were used, answer **Yes** — designed by us, AI-assisted. The description already says so ("WHO MADE IT").
 - **Renewal:** Automatic

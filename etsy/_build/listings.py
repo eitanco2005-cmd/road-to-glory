@@ -359,3 +359,183 @@ add(
     compat="Spreadsheets: " + XLSX_COMPAT + " PDFs: any PDF reader.",
     faq=[("Is the budget planner also inside the wedding planner?", "The wedding planner has a budget sheet; the Budget Planner adds a deeper payment schedule and vendor quote comparison. Use whichever you like.")],
 )
+
+
+# =============================================================================== R9 (Dec 2026): new demand-led listings
+PDF_HOW = ["Buy, then download the PDFs from Etsy (You > Purchases and reviews > Download files).",
+           "Open the PDF for your paper size: US Letter (USA/Canada) or A4 (everywhere else).",
+           "Print at 100% / \"Actual size\". Print as many copies as you need for your own use."]
+PDF_COMPAT = "Any PDF reader on computer, tablet or phone. Prints on any home printer (Letter or A4). Nothing to install, no editing software needed."
+
+add(
+    slug="12-budget-spreadsheet-2027", n=12, theme="holiday",
+    title="2027 Budget Spreadsheet, Monthly Budget Planner, Bill Tracker, Debt Payoff & Savings Goals Tracker, Paycheck Budget, Excel Google Sheets",
+    tags=["budget spreadsheet", "2027 budget", "monthly budget", "budget planner", "google sheets budget", "excel budget",
+          "bill tracker", "debt payoff tracker", "savings tracker", "sinking funds", "paycheck budget", "finance planner",
+          "budget template"],
+    category="Type \"budget\" in the Category box and pick: Paper & Party Supplies > Paper > Calendars & Planners (Etsy suggests this for budget templates).",
+    attributes={"Type": "Digital download", "Software (if asked)": "Microsoft Excel, Google Sheets"},
+    intro="Start 2027 knowing where every dollar goes. Set a monthly budget, log income and spending, track bills, pay "
+          "down debt and fill your savings goals. Budget vs actual, red alerts and charts update by themselves.",
+    inside=["Start Here sheet with quick-start steps",
+            "Settings: year, starting balance, 8 income + 30 expense categories with monthly budgets (rename freely)",
+            "Transactions: 800 rows, category drop-down, month fills in automatically",
+            "Monthly Budget: budget vs actual for every category and every month, running balance; over budget turns red",
+            "Bill Tracker: 25 recurring bills x 12 months, late bills turn red",
+            "Debt Payoff: 10 debts, payments by month, balance left, % paid, months to go at the minimum payment",
+            "Savings Goals & Sinking Funds: 10 goals with progress bars",
+            "Dashboard: income, spending, savings rate, balance, debt paid + 2 charts"],
+    formats=["2 .xlsx files: BLANK budget + filled-in EXAMPLE (see how it looks with 3 months of data)",
+             "US dollars; works with any currency (change the cell format)"],
+    how=XLSX_HOW, compat=XLSX_COMPAT,
+    faq=[("Can I use it in 2028?", "Yes. Change the year on the Settings sheet and clear the yellow cells."),
+         ("Does it connect to my bank?", "No. You type or paste your transactions, so your data stays private in your own file."),
+         ("Is it financial advice?", "No, it is a budgeting tool. The example numbers are made up.")],
+)
+
+add(
+    slug="13-self-employed-tax-tracker", n=13, theme="mitzvah",
+    title="Self Employed Tax Deduction Tracker 2027, Small Business Bookkeeping Spreadsheet, Income Expense Mileage Log, Excel Google Sheets",
+    tags=["tax deduction", "self employed", "small business", "bookkeeping", "expense tracker", "income tracker",
+          "mileage log", "business expenses", "freelancer", "tax spreadsheet", "1099 tracker", "etsy seller",
+          "profit and loss"],
+    category="Type \"bookkeeping\" or \"business planner\" in the Category box and pick: Paper & Party Supplies > Paper > Calendars & Planners.",
+    attributes={"Type": "Digital download", "Software (if asked)": "Microsoft Excel, Google Sheets"},
+    intro="Tax time without the shoebox. Log income, platform fees, expenses and business miles in one spreadsheet "
+          "and see your profit by month, deductions by category, missing receipts and how much to set aside each quarter. "
+          "Made for freelancers, creators, Etsy sellers, consultants and side hustles.",
+    inside=["Start Here sheet with quick-start steps",
+            "Settings: tax set-aside %, mileage rate, 30 editable expense categories with deductible % (meals start at 50%), 10 income sources",
+            "Income log: 400 rows with gross, platform fees and net",
+            "Expense log: 600 rows with category drop-down, business-use %, automatic deductible amount, receipt check",
+            "Mileage log: 300 trips, deduction calculated from your rate",
+            "Monthly profit & loss",
+            "Deductions by category with missing-receipt count: hand it to your accountant",
+            "Quarterly set-aside: profit per quarter, what to put aside, what you paid",
+            "Dashboard: income, deductions, profit, margin, tax set-aside, miles + 2 charts"],
+    formats=["2 .xlsx files: BLANK tracker + filled-in EXAMPLE (a small creative business)",
+             "US dollars and US-style categories; works in any country (rename categories, change the currency format)"],
+    how=XLSX_HOW, compat=XLSX_COMPAT,
+    faq=[("Does it calculate my tax?", "No. It organizes your records and sets aside the % you choose. Tax rules differ by country and year, so check with a tax professional."),
+         ("Which mileage rate?", "Type the official rate for your year and country on the Settings sheet."),
+         ("Can I use it for 2028?", "Yes: change the year and clear the yellow cells.")],
+)
+
+add(
+    slug="14-valentine-classroom-cards", n=14, theme="valentine",
+    title="Printable Valentine Cards for Kids, Classroom Valentines, 24 Cards + Color Your Own, School Valentine Exchange, Instant Download PDF",
+    tags=["kids valentines", "classroom valentine", "valentine cards", "printable valentine", "school valentines",
+          "valentine for kids", "coloring valentine", "valentines day", "class valentines", "kids valentine card",
+          "teacher valentine", "preschool valentine", "valentine exchange"],
+    category="Type \"valentine card\" in the Category box and pick: Paper & Party Supplies > Paper > Greeting Cards > Valentine's Day Cards.",
+    attributes={"Type": "Digital download", "Occasion": "Valentine's Day", "Holiday": "Valentine's Day", "Recipient": "Children / Unisex kids"},
+    intro="Print, cut, write the names, done. 12 cute Valentine designs with fun messages, in full color and as "
+          "color-your-own coloring cards, for the whole class exchange. Original hand-drawn style art: heart, rocket, "
+          "robot, cookie, donut, rainbow, star, bee, cupcake, sun, ladybug and a smiling rock.",
+    inside=["12 color cards (3 pages, 4 cards per page) with To/From lines",
+            "12 color-your-own cards: the same designs as coloring pages",
+            "4 blank \"draw your own\" cards",
+            "Class list page so nobody is left out",
+            "How-to page with printing tips",
+            "Messages: You're out of this world! · You make my heart go beep! · You're one smart cookie! · Donut forget you're awesome! · You rock! and more"],
+    formats=["2 PDF files: US Letter (8.5 x 11 in) and A4, 10 pages each",
+             "Each card is about 4.25 x 5.5 in (A4: about 10.5 x 14.8 cm)"],
+    how=PDF_HOW + ["Cut on the dashed lines, write To and From, add a treat or sticker if you like."],
+    compat=PDF_COMPAT,
+    faq=[("Can I print them for the whole class?", "Yes. Print as many as you need for your own child's class or your own classroom."),
+         ("Are the names editable?", "Kids write the names by hand on the To/From lines, which is part of the fun."),
+         ("Card stock or paper?", "Both work. Card stock (65-110 lb / 176-300 gsm) gives sturdier cards.")],
+)
+
+add(
+    slug="15-bridal-shower-games", n=15, theme="shower",
+    title="Bridal Shower Games Bundle, 11 Printable Games, Bridal Bingo 24 Cards, How Well Do You Know the Bride, He Said She Said, Instant Download",
+    tags=["bridal shower games", "bridal shower bingo", "shower games", "bride to be", "wedding shower game",
+          "he said she said", "would she rather", "bridal shower", "bachelorette games", "know the bride",
+          "wedding games", "shower printable", "bridal party"],
+    category="Type \"bridal shower games\" in the Category box and pick: Paper & Party Supplies > Party Supplies > Party Games.",
+    attributes={"Type": "Digital download", "Occasion": "Bridal shower", "Style (if asked)": "Botanical / Minimalist"},
+    intro="Everything to keep a bridal shower fun, in one print-ready download: 11 games, 24 different bingo cards, host "
+          "answer sheets and answer keys. Simple sage-green botanical style that fits most shower themes. "
+          "No editing, no apps: print and play.",
+    inside=["Bridal Shower Bingo: 24 unique pre-filled gift bingo cards + 1 blank card",
+            "How Well Do You Know the Bride? (20 questions) + host answer sheet",
+            "He Said, She Said (20 questions) + host answer sheet",
+            "Would She Rather? (15 choices)",
+            "Wedding Word Scramble (15 words) + answer key",
+            "Wedding Word Search (15 words) + answer key",
+            "Find the Guest mingling game (16 squares)",
+            "Advice for the Bride cards, Date Night Ideas cards, Wishes for the Couple cards",
+            "Prize tags (\"You're a winner!\") and a 1-page host guide"],
+    formats=["2 PDF files: US Letter (8.5 x 11 in) and A4, 29 pages each",
+             "Questions are general (they fit any bride); you fill in the bride's answers on the host sheets"],
+    how=PDF_HOW + ["Ask the bride/couple the host-sheet questions before the shower."],
+    compat=PDF_COMPAT,
+    faq=[("Is it editable?", "No, it's print-ready so there is nothing to set up. The questions are written for any bride, and the host sheet holds her answers."),
+         ("How many guests?", "Bingo has 24 different cards; every other game can be printed as many times as you need."),
+         ("Does it work for a couples shower?", "Yes, He Said She Said and the advice/date-night cards work great for couples showers.")],
+)
+
+add(
+    slug="16-passover-kids-activity-pack", n=16, theme="passover",
+    title="Passover Activity Pack for Kids, Printable Passover Coloring Pages, Seder Plate, Afikoman Hunt, Four Questions, Seder Bingo, Pesach 2027 PDF",
+    tags=["passover printable", "passover for kids", "passover coloring", "seder activities", "afikoman hunt",
+          "pesach printable", "passover games", "seder bingo", "jewish kids", "hebrew school", "passover 2027",
+          "four questions", "seder plate"],
+    category="Type \"coloring\" in the Category box and pick: Books, Movies & Music > Books > Coloring Books (or Paper & Party Supplies > Paper > Stationery).",
+    attributes={"Type": "Digital download", "Occasion": "Passover", "Holiday": "Passover", "Recipient": "Children / Unisex kids"},
+    intro="Keep kids busy and part of the seder. 16 printable Passover pages: coloring, puzzles, the Four Questions in "
+          "English, an afikoman hunt with clue cards and seder bingo. Original hand-drawn art. Ages about 4-10. "
+          "Passover 2027 begins the evening of Wednesday, April 21.",
+    inside=["Cover + contents + the Passover story in a nutshell + printing tips",
+            "4 coloring pages: seder plate (labeled), frog, matzah & Elijah's cup, pyramids",
+            "Ten plagues matching game",
+            "Maze: find the afikoman",
+            "Passover word search (14 words)",
+            "The Four Questions (Ma Nishtana) in English",
+            "Afikoman hunt: 8 clue cards to cut out and hide",
+            "Seder bingo: 4 different cards",
+            "Count & write, Draw your seder table",
+            "Answer key for grown-ups"],
+    formats=["2 PDF files: US Letter (8.5 x 11 in) and A4, 16 pages each", "Black & white friendly"],
+    how=PDF_HOW, compat=PDF_COMPAT,
+    faq=[("Is it dated?", "Only the cover mentions Passover 2027; every activity works any year."),
+         ("Can I use it in Hebrew school?", "Yes, print copies for your own class. Please don't share the file itself."),
+         ("Is the text in Hebrew?", "No, English only (with transliterated words like Karpas, Maror and Afikoman).")],
+)
+
+add(
+    slug="17-jewish-holiday-calendar-2027", n=17, theme="mitzvah",
+    title="2027 Calendar with Jewish Holidays, Printable Jewish Calendar 5787 5788, Monthly Wall Calendar, Year at a Glance, Holiday Dates, PDF",
+    tags=["jewish calendar", "2027 calendar", "jewish holidays", "hebrew calendar", "5787 calendar", "5788 calendar",
+          "printable calendar", "monthly calendar", "jewish planner", "judaica printable", "year at a glance",
+          "holiday calendar", "calendar 2027 pdf"],
+    category="Type \"calendar\" in the Category box and pick: Paper & Party Supplies > Paper > Calendars & Planners.",
+    attributes={"Type": "Digital download", "Occasion": "New Year", "Holiday": "Rosh Hashanah / Passover / Hanukkah (pick what is offered)"},
+    intro="A clean, printable 2027 calendar with every Jewish holiday marked: Tu BiShvat, Purim, all 8 days of Passover "
+          "with both seders, Shavuot, Rosh Hashanah 5788, Yom Kippur, Sukkot, Simchat Torah, Hanukkah, fast days and "
+          "Israeli national days. Dates for outside Israel (USA, Canada, UK, Europe, Australia).",
+    inside=["Cover + 2027 year at a glance (holidays color-coded)",
+            "12 monthly pages (Sunday start) with holidays written in the day boxes + notes, to-do and birthdays boxes",
+            "Full 2027 Jewish holiday list with weekdays",
+            "Erev (evening-before) days marked for seders, Kol Nidre, Rosh Hashanah and the first Hanukkah candle"],
+    formats=["2 PDF files: US Letter (8.5 x 11 in) and A4, 15 pages each"],
+    how=PDF_HOW + ["Hang it on the fridge, put it in a binder, or use it on a tablet with any PDF app."],
+    compat=PDF_COMPAT,
+    faq=[("Which dates, Israel or diaspora?", "Diaspora (outside Israel): 2 days of Passover, Shavuot and Sukkot. A note explains the Israeli schedule."),
+         ("Are candle-lighting times included?", "No, times depend on your city. Holidays begin at sundown the evening before."),
+         ("How were the dates checked?", "Every holiday date is computed with the standard arithmetic Hebrew calendar and checked by our build script.")],
+)
+
+# ------------------------------------------------------------------------------- R9 prices (ILS) and archive
+USD_PER_ILS = 1 / 3.0   # mid-2026 rate was ~2.95-3.1 ILS per USD; the shop's currency is ILS
+PRICE_ILS = {"04": 29, "05": 29, "06": 15, "07": 15, "08": 19, "11": 45, "12": 12, "13": 15, "14": 9, "15": 12, "16": 15, "17": 9}
+ARCHIVED = {"01", "02", "03", "09", "10"}  # R9: moved to etsy/archive/ (see research/etsy-demand.md)
+for _x in LISTINGS:
+    _k = _x["slug"][:2]
+    _x["archived"] = _k in ARCHIVED
+    if _k in PRICE_ILS:
+        _x["price_ils"] = PRICE_ILS[_k]
+by_slug("11-wedding-planning-bundle")["intro"] = (
+    "Three wedding tools in one download: the full Jewish Wedding Planner, the Wedding Budget Planner and the "
+    "Wedding Seating Chart (spreadsheet + printable kit). 45 ILS (about $15) instead of 59 ILS if bought separately.")

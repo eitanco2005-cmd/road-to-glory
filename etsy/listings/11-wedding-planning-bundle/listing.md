@@ -6,10 +6,11 @@ Wedding Planning Bundle: Jewish Wedding Planner, Wedding Budget Tracker & Seatin
 ```
 (130/140 characters)
 
-## Price (USD)
+## Price (ILS)
 ```
-19.00
+45.00
 ```
+≈ $15.00 USD (at 3.0 ILS per USD; the shop's currency is ILS and Etsy shows buyers their own currency).
 Quantity: 999 (digital — Etsy suggests this).
 
 ## Tags (13 — paste one at a time, press Enter after each)
@@ -31,7 +32,7 @@ wedding printable
 
 ## Description
 ```
-Three wedding tools in one download: the full Jewish Wedding Planner, the Wedding Budget Planner and the Wedding Seating Chart (spreadsheet + printable kit). $19 instead of $27 if bought separately.
+Three wedding tools in one download: the full Jewish Wedding Planner, the Wedding Budget Planner and the Wedding Seating Chart (spreadsheet + printable kit). 45 ILS (about $15) instead of 59 ILS if bought separately.
 
 ★ WHAT YOU GET
 • Jewish Wedding Planner (.xlsx blank + example): budget, vendors & payments, guests & RSVPs, ceremony honors, 36-task checklist, seating, day-of timeline
@@ -77,7 +78,7 @@ Type "wedding planner" in the Category box and pick: Paper & Party Supplies > Pa
 ## About this listing (Etsy's questions)
 - **Who made it?** I did
 - **What is it?** A finished product
-- **When was it made?** Made to order → choose **2020–2026** (or the newest range shown)
+- **When was it made?** Choose **2020–2026** / the newest range shown (2027 if offered)
 - **Type:** Digital files
 - **AI disclosure:** Etsy asks sellers to be transparent about AI use. If the form asks whether AI/generative tools were used, answer **Yes** — designed by us, AI-assisted. The description already says so ("WHO MADE IT").
 - **Renewal:** Automatic
