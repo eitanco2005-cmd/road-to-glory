@@ -539,3 +539,10 @@ for _x in LISTINGS:
 by_slug("11-wedding-planning-bundle")["intro"] = (
     "Three wedding tools in one download: the full Jewish Wedding Planner, the Wedding Budget Planner and the "
     "Wedding Seating Chart (spreadsheet + printable kit). 45 ILS (about $15) instead of 59 ILS if bought separately.")
+
+CAL = "Paper & Party Supplies > Paper > Calendars & Planners"
+TAXONOMY = {"04": CAL, "05": CAL, "06": CAL, "07": CAL, "08": CAL, "11": CAL, "12": CAL, "13": CAL, "17": CAL,
+            "14": "Paper & Party Supplies > Paper > Greeting Cards > Valentine's Day Cards",
+            "15": "Paper & Party Supplies > Party Supplies > Party Games",
+            "16": "Books, Movies & Music > Books > Coloring Books"}
+WAVE = {"12": 1, "14": 1, "06": 1, "17": 1, "13": 1, "15": 1, "07": 1, "05": 1, "11": 1, "16": 2, "08": 2, "04": 3}

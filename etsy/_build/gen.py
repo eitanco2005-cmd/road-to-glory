@@ -3,6 +3,8 @@
 import shutil
 import sys
 
+import yaml
+
 import images as I
 import listings as LS
 from renders import generator_shots, pdf_page, xlsx_sheet
@@ -394,7 +396,13 @@ SPECS = {"01": spec_pack, "02": spec_party, "03": spec_hbundle, "04": spec_bm, "
 def listing_md(x):
     files = [p.name for p in LS.files_of(x["slug"])]
     imgs = sorted(p.name for p in (L / x["slug"] / "images").glob("*.jpg"))
-    lines = [f"# Listing {x['n']:02d}: {x['slug'][3:]}", ""]
+    fm = {"slug": x["slug"], "title": x["title"], "tags": list(x["tags"]), "price_ils": x["price_ils"],
+          "price_usd_approx": round(x["price_ils"] * LS.USD_PER_ILS, 2), "quantity": 999, "who_made": "i_did",
+          "when_made": "made_to_order", "is_supply": False, "type": "download", "taxonomy_hint": LS.TAXONOMY[x["slug"][:2]],
+          "wave": LS.WAVE[x["slug"][:2]], "files": [f"files/{n}" for n in files], "images": [f"images/{n}" for n in imgs],
+          "description": LS.description(x)}
+    lines = ["---", yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=10000).rstrip(), "---", "",
+             f"# Listing {x['n']:02d}: {x['slug'][3:]}", ""]
     if x.get("onboarding"):
         lines += ["> **This is the FIRST listing** — paste it during Etsy's shop-setup (\"Stock your shop\") step.", ""]
     lines += ["## Title", "```", x["title"], "```", f"({len(x['title'])}/140 characters)", "",
