@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 // Keep in sync with TOKEN_SHA256 in stats.mjs (rotate both together).
-const HASH = "ef3a8d353b78cca64b3d72589ea7452ff4a8d7e8ada8978e0e31eaf401ae679c";
+const HASH = "f4991b797eb6084e640fed489e6351ed76dab6b695e719aa49eae30bb6d7574b";
 const ok = (t) => !!t && !!HASH && timingSafeEqual(createHash("sha256").update(t).digest(), Buffer.from(HASH, "hex"));
 
 export default async (req) => {

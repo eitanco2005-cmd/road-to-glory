@@ -2,7 +2,7 @@
 session scratchpad (never in the repo). Usage: from etsy_api import api; api("GET", "/application/users/me")."""
 import json, os, time, urllib.request, urllib.parse, uuid
 
-SCRATCH = os.environ.get("ETSY_SCRATCH", "/tmp/claude-0/-home-user-road-to-glory/d022f2fe-6b2d-57d4-ba28-2b2c85785b98/scratchpad")
+SCRATCH = os.environ.get("ETSY_SCRATCH", "/tmp/claude-0/s/991294786517/scratchpad")
 TOK, PKCE = SCRATCH + "/etsy_tokens.json", SCRATCH + "/etsy_pkce.json"
 BASE = "https://api.etsy.com/v3"
 RELAY = "https://tichnun.netlify.app/api/etsy"  # owner-approved relay (session proxy strips Authorization for api.etsy.com)

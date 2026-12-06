@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 // Only the SHA-256 of the token is stored here (safe to publish). Env STATS_TOKEN still works as an override.
-const TOKEN_SHA256 = "ef3a8d353b78cca64b3d72589ea7452ff4a8d7e8ada8978e0e31eaf401ae679c";
+const TOKEN_SHA256 = "f4991b797eb6084e640fed489e6351ed76dab6b695e719aa49eae30bb6d7574b";
 const sha = (s) => createHash("sha256").update(String(s)).digest();
 const authed = (given) => {
   const env = process.env.STATS_TOKEN;

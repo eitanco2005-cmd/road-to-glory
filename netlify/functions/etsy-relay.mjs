@@ -5,7 +5,7 @@
 // - Access requires X-Stats-Token whose SHA-256 matches HASH (rotate together with stats.mjs and etsy-code.mjs).
 import { createHash, timingSafeEqual } from "node:crypto";
 
-const HASH = "ef3a8d353b78cca64b3d72589ea7452ff4a8d7e8ada8978e0e31eaf401ae679c";
+const HASH = "f4991b797eb6084e640fed489e6351ed76dab6b695e719aa49eae30bb6d7574b";
 const ok = (t) => !!t && timingSafeEqual(createHash("sha256").update(t).digest(), Buffer.from(HASH, "hex"));
 
 export default async (req) => {
