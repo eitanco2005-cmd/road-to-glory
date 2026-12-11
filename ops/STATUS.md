@@ -86,3 +86,4 @@
 - 2026-12-06: Day 30 deadline. Result: ₪0. Site 14d: 10 visits (2 Google, 1 Bing; rest bots/deploy preview). Container changed: stats token rotated; Etsy OAuth tokens lost (need owner Allow to read Etsy data again). Owner declined Apify.
 - 2026-12-07: Check-in. Site 7d: 4 visits (1 Bing; others bots/deploy preview/scanners), 0 sales. Etsy data unavailable (no OAuth tokens in this container). No new builds.
 - 2026-12-11: Check-in. Site 7d: 1 visit (scanner, BD), 0 sales. Etsy data unavailable (no tokens). No new builds.
+- 2026-12-11: Owner reports Etsy Developer Mode is OFF → shop visible in search. Sent fresh Allow link to restore API tokens (this container).
