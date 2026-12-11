@@ -87,3 +87,4 @@
 - 2026-12-07: Check-in. Site 7d: 4 visits (1 Bing; others bots/deploy preview/scanners), 0 sales. Etsy data unavailable (no OAuth tokens in this container). No new builds.
 - 2026-12-11: Check-in. Site 7d: 1 visit (scanner, BD), 0 sales. Etsy data unavailable (no tokens). No new builds.
 - 2026-12-11: Owner reports Etsy Developer Mode is OFF → shop visible in search. Sent fresh Allow link to restore API tokens (this container).
+- 2026-12-11: Etsy tokens restored. Owner reviewed listings ("alright") — human review on record. Views since visible: 1 total (bar mitzvah planner), 0 favs, 0 new orders.
