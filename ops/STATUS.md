@@ -89,3 +89,4 @@
 - 2026-12-11: Owner reports Etsy Developer Mode is OFF → shop visible in search. Sent fresh Allow link to restore API tokens (this container).
 - 2026-12-11: Etsy tokens restored. Owner reviewed listings ("alright") — human review on record. Views since visible: 1 total (bar mitzvah planner), 0 favs, 0 new orders.
 - 2026-12-13: Hanukkah home banners removed (he + en). e2e suites pass.
+- 2026-12-13: Check-in. Site 7d: 1 real IL visitor (Dec 12, Google → /guides/budget-by-net-salary/ → /p/household-budget/ → /about/, no purchase) + 2 from GitHub (US); rest bots. Etsy: 1 view total, 0 favs, 0 orders (2 days visible). Budget topic = signal → Dec 20 budget-2027 push already scheduled.
